@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Dark Connects: Lost Phone</title>
 <meta name="claude:search" content="Official website draft for The Dark Connects: Lost Phone (Kayıp Telefon), a first-person psychological horror game. Visitors read about the story, watch the trailer, browse screenshots, open the wiki and find the contact address. Black page with a door peephole image, off-white type and a blood-red accent, switchable between Turkish and English.">
-<meta name="description" content="The Dark Connects: Lost Phone — ikinci el bir telefonun içinde seni izleyen bir ağ. Psikolojik korku oyunu.">
+<meta name="description" content="The Dark Connects: Lost Phone — a first-person psychological horror game about a second-hand phone and the network inside it.">
 <meta property="og:title" content="The Dark Connects: Lost Phone">
 <meta property="og:image" content="img/kapi_deligi.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,9 @@ nav .in{display:flex;align-items:center;gap:6px;min-height:60px}
 .links{display:flex;gap:2px;overflow-x:auto}
 .links a{flex:none;text-decoration:none;padding:10px 11px;border-radius:6px;font-weight:600;font-size:15px;color:var(--mut)}
 .links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card);outline:none}
-#lang{font:inherit;font-weight:600;font-size:14px;min-height:40px;min-width:48px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#lang{font:inherit;font-weight:600;font-size:14px;min-height:40px;min-width:76px;flex:none;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#lang b{font-weight:600;color:var(--mut)}
+html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--red)}
 #lang:focus-visible{outline:2px solid var(--red)}
 @media(max-width:700px){.links{display:none}}
 
@@ -104,7 +106,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a href="#wiki">Wiki</a>
   <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
  </div>
- <button id="lang" type="button" aria-label="Dil / Language">EN</button>
+ <button id="lang" type="button" aria-label="Language / Dil"><b data-l="en">EN</b> / <b data-l="tr">TR</b></button>
 </div></nav>
 
 <header class="hero">
@@ -204,10 +206,9 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
  const h=document.documentElement,b=document.getElementById('lang');
- const set=l=>{h.lang=l;b.textContent=l==='tr'?'EN':'TR';try{localStorage.setItem('tdc-lang',l)}catch(e){}};
- let l='tr';try{l=localStorage.getItem('tdc-lang')||(navigator.language.startsWith('tr')?'tr':'en')}catch(e){}
- set(l);
- b.addEventListener('click',()=>set(h.lang==='tr'?'en':'tr'));
+ // Site her zaman İngilizce açılır; ziyaretçi dili değiştirirse seçimi hatırlanır.
+ try{if(localStorage.getItem('tdc-lang-choice')==='tr')h.lang='tr'}catch(e){}
+ b.addEventListener('click',()=>{h.lang=h.lang==='tr'?'en':'tr';try{localStorage.setItem('tdc-lang-choice',h.lang)}catch(e){}});
  const s=document.getElementById('shots'),step=d=>s.scrollBy({left:d*s.firstElementChild.offsetWidth,behavior:'smooth'});
  document.getElementById('prev').addEventListener('click',()=>step(-1));
  document.getElementById('next').addEventListener('click',()=>step(1));
