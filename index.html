@@ -39,8 +39,9 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 #lang:focus-visible{outline:2px solid var(--red)}
 @media(max-width:700px){.links{display:none}}
 
-.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#070707 url(img/giris.jpg) right 60%/auto 118% no-repeat}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,0) 55%,#070707 97%),linear-gradient(90deg,#070707 28%,rgba(7,7,7,.55) 48%,rgba(7,7,7,0) 70%)}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#070707 url(img/giris.jpg) right max(0px,calc(50vw - 860px)) top 60%/auto 118% no-repeat}
+.rec{right:max(4vw,calc(50vw - 604px))!important}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,0) 55%,#070707 97%),linear-gradient(90deg,rgba(7,7,7,.5) 30%,rgba(7,7,7,0) 62%)}
 @media(max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(7,7,7,.1) 15%,rgba(7,7,7,.75) 55%,#070707 84%)}.hero{background-position:70% 0;background-size:auto 85%}}
 .hero .in{position:relative;z-index:1;width:100%;padding-block:0 clamp(40px,7vw,90px)}
 .logo{font-size:clamp(46px,9vw,112px);margin:0;letter-spacing:.01em}
