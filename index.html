@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Dark Connects: Lost Phone</title>
 <meta name="claude:search" content="Official website draft for The Dark Connects: Lost Phone (Kayıp Telefon), a first-person psychological horror game. Visitors read about the story, watch the trailer, browse screenshots, open the wiki and find the contact address. Black page with a door peephole image, off-white type and a blood-red accent, switchable between Turkish and English.">
-<meta name="description" content="The Dark Connects: Lost Phone — a first-person psychological horror game about a second-hand phone and the network inside it.">
+<meta name="description" content="The Dark Connects: Lost Phone is a first-person psychological horror game for Windows. You bought a used phone for $40. Its network has noticed you.">
 <meta property="og:title" content="The Dark Connects: Lost Phone">
-<meta property="og:image" content="img/kapi_deligi.jpg">
+<meta property="og:image" content="https://thedarkconnects.com/img/giris.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
@@ -39,9 +39,9 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 #lang:focus-visible{outline:2px solid var(--red)}
 @media(max-width:700px){.links{display:none}}
 
-.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#000 url(img/kapi_deligi.jpg) 20vw 40%/auto 112% no-repeat}
-@media(max-width:900px){.hero{background-position:center 0;background-size:auto 75%}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(7,7,7,.95) 92%)}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#070707 url(img/giris.jpg) right 60%/auto 118% no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,0) 55%,#070707 97%),linear-gradient(90deg,#070707 28%,rgba(7,7,7,.55) 48%,rgba(7,7,7,0) 70%)}
+@media(max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(7,7,7,.1) 15%,rgba(7,7,7,.75) 55%,#070707 84%)}.hero{background-position:70% 0;background-size:auto 85%}}
 .hero .in{position:relative;z-index:1;width:100%;padding-block:0 clamp(40px,7vw,90px)}
 .logo{font-size:clamp(46px,9vw,112px);margin:0;letter-spacing:.01em}
 .logo img{display:block;width:min(560px,86vw);height:auto}
@@ -81,12 +81,12 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .wiki{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:26px 0 30px}
 .wiki a{display:block;padding:18px;border:1px solid var(--line);background:var(--card);border-radius:6px;text-decoration:none}
 .wiki a b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:20px}
-.wiki a span{color:var(--mut);font-size:15px}
+.wiki a>span{color:var(--mut);font-size:15px}
 .wiki a b span{color:inherit;font-size:inherit}
 .wiki a:hover{border-color:var(--red)}
 .mail{font-family:Oswald,sans-serif;font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:2px solid var(--red);overflow-wrap:anywhere}
 .log{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
-.log li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
 .log b{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;color:var(--red)}
 .log h3{font-size:20px;margin:0 0 4px}
 .log p{margin:0;color:var(--mut);font-size:16px}
@@ -113,13 +113,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="rec"><i></i><span lang="tr">Kayıtta</span><span lang="en">Recording</span></div>
  <div class="in">
   <h1 class="logo"><img src="img/logo.png" alt="The Dark Connects: Lost Phone"></h1>
-  <p class="sub">
-   <span lang="tr">Kırk dolara ikinci el bir telefon aldın. İçinde bir kripto cüzdanı, şifreli sohbetler ve seni çoktan fark etmiş bir ağ var. Kapı çalıyor.</span>
-   <span lang="en">You bought a second-hand phone for forty dollars. Inside: a crypto wallet, encrypted chats and a network that has already noticed you. Someone is at the door.</span>
-  </p>
+  <p class="sub"><span lang="tr">İkinci el bir telefona kırk dolar verdin. Sonra biri aradı ve geri almak için dört yüz dolar teklif etti. İçinde kalanlar, hiçbir şeyini kaybetmeyen insanlara ait.</span><span lang="en">You paid forty dollars for a second-hand phone. Then someone called and offered four hundred to get it back. What is still on it belongs to people who do not lose things.</span></p>
   <div class="btns">
-   <a class="btn r" href="#fragman"><span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></a>
-   <a class="btn" href="#oyun"><span lang="tr">Oyunu tanı</span><span lang="en">About the game</span></a>
+   <a class="btn r" href="#oyun"><span lang="tr">Oyunu tanı</span><span lang="en">About the game</span></a>
+   <a class="btn" href="#galeri"><span lang="tr">Görüntülere bak</span><span lang="en">See screenshots</span></a>
   </div>
  </div>
 </header>
@@ -127,21 +124,27 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="oyun"><div class="in">
  <div class="two">
   <div>
-   <h2><span lang="tr">Telefon artık senin. Sorunları da.</span><span lang="en">The phone is yours now. So are its problems.</span></h2>
-   <p lang="tr">The Dark Connects: Lost Phone (Kayıp Telefon), birinci şahıs bir psikolojik korku oyunu. Bütün oyun dairende ve elindeki telefonda geçer: mesajlar, aramalar, FaceTime, Tor, gizli klasörler. Telefonun eski sahibinin kim olduğunu öğrendikçe, onun düşmanları da seni öğrenir.</p>
-   <p lang="en">The Dark Connects: Lost Phone is a first-person psychological horror game. It all happens inside your apartment and on the phone in your hands: messages, calls, FaceTime, Tor, hidden folders. The more you learn about the phone's previous owner, the more his enemies learn about you.</p>
-   <p lang="tr">Ne yaptığın önemli. Kime cevap verdiğin, kapıyı açıp açmadığın, kime ne söylediğin hikâyeyi farklı sonlara götürür.</p>
-   <p lang="en">Your choices matter. Who you answer, whether you open the door and what you say send the story toward different endings.</p>
+   <h2><span lang="tr">Ucuz bir telefon, pahalı bir geçmiş</span><span lang="en">A cheap phone with an expensive past</span></h2>
+   <p lang="tr">Lost Phone (Kayıp Telefon), Windows için geliştirilen tek kişilik, birinci şahıs bir psikolojik korku oyunu. Yağmurlu bir gecede, eskiden Mike adında birine ait olan telefonu açıyorsun. İçinden 542,85 BTC'lik bir cüzdan, şifreli sohbetler, gizli bir klasör ve Tor çıkıyor. Hepsi, kaçırdığı insanları Red Room adlı canlı yayında satan bir ağa uzanıyor.</p>
+   <p lang="en">Lost Phone is a single-player, first-person psychological horror game in development for Windows. On a rainy night you open a phone that once belonged to a man named Mike. Inside: a wallet holding 542.85 BTC, encrypted chats, a hidden folder and Tor. They lead to a network that sells kidnapped people on a live stream called Red Room.</p>
+   <p lang="tr">Oyun seçtiklerini unutmaz. Doğruyu söyle ya da yalan söyle, öde ya da reddet, konuş ya da sus. Sonuçları sonradan gelir ve bu gecenin birden fazla sonu var.</p>
+   <p lang="en">The game remembers what you choose. Tell the truth or lie, pay or refuse, speak up or stay quiet. The consequences arrive later, and there is more than one way for the night to end.</p>
   </div>
-  <img src="img/yagmur.jpg" alt="Yağmurlu pencere ve karşı bina" loading="lazy">
+  <img src="img/salon2.jpg" alt="Living room by lamplight" loading="lazy">
  </div>
  <div class="feats">
-  <div><h3><span lang="tr">Gerçek bir telefon</span><span lang="en">A real phone</span></h3><p lang="tr">Kamera, galeri, mesajlar, yemek siparişi, FaceTime görüntülü arama, Tor ve şifreli PassLock sohbetleri. Her uygulama bir ipucu saklar.</p><p lang="en">Camera, gallery, messages, food delivery, FaceTime video calls, Tor and encrypted PassLock chats. Every app hides a clue.</p></div>
-  <div><h3><span lang="tr">Kapının ardında</span><span lang="en">Behind the door</span></h3><p lang="tr">Zil çaldığında kapı deliğinden bakmak bile bir karardır. Kurye, ıslık çalan bir yabancı ya da elinde beyzbol sopası olan biri. Herkes pizza getirmiyor.</p><p lang="en">When the doorbell rings, even looking through the peephole is a choice. A courier, a whistling stranger or someone with a baseball bat. Not everyone is delivering pizza.</p></div>
-  <div><h3>Darkchat</h3><p lang="tr">Tor'un derinlerinde bir karaborsa. Fiyatlar arz ve talebe göre oynar; çok hızlı kazanırsan başına ödül konabilir.</p><p lang="en">A black market deep inside Tor. Prices move with supply and demand; earn too fast and someone may put a price on your head.</p></div>
-  <div><h3><span lang="tr">Teklif</span><span lang="en">The offer</span></h3><p lang="tr">Ağ sana bir iş teklif eder. Kabul edersen kapına mühürlü bir kutu gelir; içinde silah, maske ve bir araba anahtarı.</p><p lang="en">The network offers you a job. Accept, and a sealed box arrives at your door: a gun, a mask and a set of car keys.</p></div>
-  <div><h3><span lang="tr">Yaşayan bir apartman</span><span lang="en">A living building</span></h3><p lang="tr">Duvarın arkasından boğuk gelen sesler, camdan süzülen yağmur, karşı binada yanıp sönen pencereler ve sokakta şemsiyeli yayalar.</p><p lang="en">Muffled sounds through the walls, rain running down the glass, flickering windows across the street and pedestrians with umbrellas below.</p></div>
-  <div><h3><span lang="tr">Birden fazla son</span><span lang="en">Multiple endings</span></h3><p lang="tr">Sessiz bir takas, bir kiralık katil, beyzbol sopalı bir intikamcı ya da şafakta kapıyı kıran polisler. Her sondan sonra izlediğin yolu harita olarak görürsün.</p><p lang="en">A quiet trade, a hired killer, a vengeful man with a bat or police breaking down the door at dawn. After each ending you see the path you took as a map.</p></div>
+  <div><h3><span lang="tr">Başkasının telefonu</span><span lang="en">Someone else's phone</span></h3><p lang="tr">On iki kurtarma kelimesinin ardına kilitlenmiş bir cüzdan. Şifreli PassLock sohbetleri. Gizli bir klasör. Tor. İpuçları telefonun içinde bir yerde ve her yanlış deneme iz bırakır.</p>
+   <p lang="en">A wallet locked behind twelve recovery words. Encrypted PassLock chats. A hidden folder. Tor. The clues are somewhere on the phone itself, and every wrong attempt leaves a trace.</p></div>
+  <div><h3><span lang="tr">Kapının ardı</span><span lang="en">Behind the door</span></h3><p lang="tr">Ağın ıslık çalan bir adamı var. Ona Lullaby diyorlar. Yanlış kodu verirsen ya da hiç cevap vermezsen gelir. Her gelişinde aynı şeyi yapmaz.</p>
+   <p lang="en">The network has a man who whistles. They call him Lullaby. Give the wrong code, or give no answer at all, and he comes. He does not always arrive the same way.</p></div>
+  <div><h3><span lang="tr">Işıklar kapalı, kapı kilitli</span><span lang="en">Lights off, door locked</span></h3><p lang="tr">Saklanacak üç yer var: gardırop, banyo, balkon. Ama önce ışıkları kapatman, kapıyı kilitlemen ve telefonu sessize alman gerekir. Üçünden birini unutman fark edilmen için yeter.</p>
+   <p lang="en">The wardrobe, the bathroom, the balcony. Before you hide, turn off the lights, lock the door and silence the phone. Forget one of them and you will be noticed.</p></div>
+  <div><h3><span lang="tr">Chloe arıyor</span><span lang="en">Chloe is calling</span></h3><p lang="tr">Sevgilin görüntülü arıyor. İkinci aramada bir şey yolunda değil. Söylemek ya da susmak senin kararın. Oyun bu kararı saklar ve sonra önüne koyar.</p>
+   <p lang="en">Your girlfriend video calls you. On the second call something is not right. Saying so or keeping quiet is your decision. The game keeps it, and returns it later.</p></div>
+  <div><h3><span lang="tr">Darkchat ve teklif</span><span lang="en">Darkchat and the offer</span></h3><p lang="tr">Tor açılınca fiyatların arz ve talebe göre oynadığı bir karaborsa gelir. Çok hızlı kazanan hedef olur. Ağın da bir teklifi var: öde, onlar için öldür ya da reddet.</p>
+   <p lang="en">Tor opens a black market where prices move with supply and demand. Earn too fast and you become a target. The network has its own offer: pay, kill for them, or refuse.</p></div>
+  <div><h3><span lang="tr">Apartman uyumuyor</span><span lang="en">The building is awake</span></h3><p lang="tr">Her sesin bir yönü var ve duvarın ardından boğuk gelir. Yağmur camdan süzülür. Karşı binanın pencerelerinde hayat sürer. Ay ışığı saatle birlikte döner.</p>
+   <p lang="en">Every sound has a direction and comes muffled through walls. Rain runs down the glass. Windows across the street have lives in them. Moonlight turns with the clock.</p></div>
  </div>
 </div></section>
 
@@ -149,7 +152,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <h2><span lang="tr">Fragman</span><span lang="en">Trailer</span></h2>
  <!-- Fragman hazır olunca aşağıdaki <p> yerine YouTube kodu gelecek:
  <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Trailer" allowfullscreen></iframe> -->
- <div class="video"><p><span lang="tr">Fragman yakında</span><span lang="en">Trailer coming soon</span><small><span lang="tr">YouTube'da yayınlanınca burada olacak</span><span lang="en">It will appear here once it's on YouTube</span></small></p></div>
+ <div class="video"><p><span lang="tr">Fragman henüz yok</span><span lang="en">No trailer yet</span><small><span lang="tr">Burada henüz gösterilecek bir şey yok.</span><span lang="en">There is nothing to show here yet.</span></small></p></div>
 </div></section>
 
 <section id="galeri"><div class="in">
@@ -158,49 +161,64 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="arr"><button type="button" id="prev" aria-label="Önceki">‹</button><button type="button" id="next" aria-label="Sonraki">›</button></div>
  </div>
  <div class="shots" id="shots">
-  <figure><img src="img/kapi_deligi.jpg" alt="Zil çaldı. Bakacak mısın?" loading="lazy"><figcaption><span lang="tr">Zil çaldı. Bakacak mısın?</span><span lang="en">The bell rang. Will you look?</span></figcaption></figure>
-  <figure><img src="img/yagmur.jpg" alt="Camdan süzülen yağmur ve karşı binanın ışıkları." loading="lazy"><figcaption><span lang="tr">Camdan süzülen yağmur ve karşı binanın ışıkları.</span><span lang="en">Rain on the glass, lights across the street.</span></figcaption></figure>
-  <figure><img src="img/salon2.jpg" alt="Lambaderin ışığında oturma odası." loading="lazy"><figcaption><span lang="tr">Lambaderin ışığında oturma odası.</span><span lang="en">The living room by lamplight.</span></figcaption></figure>
-  <figure><img src="img/koridor.jpg" alt="Eski apartmanın mozaik koridoru." loading="lazy"><figcaption><span lang="tr">Eski apartmanın mozaik koridoru.</span><span lang="en">The mosaic hallway of an old building.</span></figcaption></figure>
-  <figure><img src="img/mutfak_ay.jpg" alt="Mutfağa vuran ay ışığı." loading="lazy"><figcaption><span lang="tr">Mutfağa vuran ay ışığı.</span><span lang="en">Moonlight in the kitchen.</span></figcaption></figure>
-  <figure><img src="img/buzdolabi2.jpg" alt="Her kapak açılır, her şeye dokunabilirsin." loading="lazy"><figcaption><span lang="tr">Her kapak açılır, her şeye dokunabilirsin.</span><span lang="en">Every door opens. You can touch everything.</span></figcaption></figure>
-  <figure><img src="img/lobi.jpg" alt="Lobi. Aşağıda biri mi var?" loading="lazy"><figcaption><span lang="tr">Lobi. Aşağıda biri mi var?</span><span lang="en">The lobby. Is someone down there?</span></figcaption></figure>
-  <figure><img src="img/pencere.jpg" alt="Yağmurlu sokak." loading="lazy"><figcaption><span lang="tr">Yağmurlu sokak.</span><span lang="en">The street in the rain.</span></figcaption></figure>
-  <figure><img src="img/yol.jpg" alt="Her sondan sonra izlediğin yol." loading="lazy"><figcaption><span lang="tr">Her sondan sonra izlediğin yol.</span><span lang="en">The path you took, after every ending.</span></figcaption></figure>
-  <figure><img src="img/baskin.jpg" alt="Şafak Operasyonu." loading="lazy"><figcaption><span lang="tr">Şafak Operasyonu.</span><span lang="en">Operation Dawn.</span></figcaption></figure>
+  <figure><img src="img/yagmur.jpg" alt="Rain on the glass, lights across the street" loading="lazy"><figcaption><span lang="tr">Camda yağmur, karşıda yanan pencereler</span><span lang="en">Rain on the glass, lights across the street</span></figcaption></figure>
+  <figure><img src="img/salon2.jpg" alt="The living room, lit by the floor lamp" loading="lazy"><figcaption><span lang="tr">Salon, yalnızca lambaderin ışığında</span><span lang="en">The living room, lit by the floor lamp</span></figcaption></figure>
+  <figure><img src="img/koridor.jpg" alt="The mosaic floor of the hallway" loading="lazy"><figcaption><span lang="tr">Apartman koridorunun mozaik zemini</span><span lang="en">The mosaic floor of the hallway</span></figcaption></figure>
+  <figure><img src="img/mutfak_ay.jpg" alt="The kitchen in moonlight" loading="lazy"><figcaption><span lang="tr">Mutfak, yalnızca ay ışığıyla</span><span lang="en">The kitchen in moonlight</span></figcaption></figure>
+  <figure><img src="img/buzdolabi2.jpg" alt="The fridge door left open" loading="lazy"><figcaption><span lang="tr">Açık kalmış buzdolabı kapağı</span><span lang="en">The fridge door left open</span></figcaption></figure>
+  <figure><img src="img/lobi.jpg" alt="The lobby with the lights out" loading="lazy"><figcaption><span lang="tr">Işıkları sönmüş apartman lobisi</span><span lang="en">The lobby with the lights out</span></figcaption></figure>
+  <figure><img src="img/pencere.jpg" alt="The street outside, in the rain" loading="lazy"><figcaption><span lang="tr">Yağmurun altında apartmanın önündeki sokak</span><span lang="en">The street outside, in the rain</span></figcaption></figure>
+  <figure><img src="img/yol.jpg" alt="The map of the path you took" loading="lazy"><figcaption><span lang="tr">İzlediğin yolun haritası, oyunun sonunda</span><span lang="en">The map of the path you took</span></figcaption></figure>
  </div>
 </div></section>
 
 <section id="yenilikler"><div class="in">
  <h2><span lang="tr">Yenilikler</span><span lang="en">Updates</span></h2>
- <p lang="tr">Oyun geliştirilmeye devam ediyor. Son sürümlerde eklenenler:</p>
- <p lang="en">The game is in active development. Recent additions:</p>
- <ol class="log" id="log"></ol>
+ <p lang="tr">Son sürümlerde neler değişti, en yeniden eskiye doğru.</p>
+   <p lang="en">What has changed in recent versions, newest first.</p>
+ <ol class="log">
+  <li><b>v0.71</b><div><h3><span lang="tr">Eller ve gövde</span><span lang="en">Hands and body</span></h3><p lang="tr">Eller baştan yapıldı. Aşağı bakınca gövden ve ayakların görünüyor. Kapı kolunu, çekmeceyi ve buzdolabını artık gerçekten kavrıyorsun.</p>
+   <p lang="en">Hands rebuilt from scratch. Look down and your body and feet are there. Door handles, drawers and the fridge are gripped, not just touched.</p></div></li>
+  <li><b>v0.70</b><div><h3><span lang="tr">Saklanma ve Lullaby</span><span lang="en">Hiding and Lullaby</span></h3><p lang="tr">Artık gardıroba, banyoya ya da balkona saklanabiliyorsun. Lullaby geliyor, Chloe arıyor ve ağ fiyatını söylüyor.</p>
+   <p lang="en">You can now hide in the wardrobe, the bathroom or on the balcony. Lullaby arrives, Chloe calls, and the network names its price.</p></div></li>
+  <li><b>v0.67</b><div><h3><span lang="tr">Kayıt ve devam</span><span lang="en">Save and continue</span></h3><p lang="tr">Oyun kendiliğinden kaydediyor. İstediğin zaman kapat, sonra kaldığın yerden devam et. Ayrıca bir şey yapman gerekmiyor.</p>
+   <p lang="en">The game saves automatically. Close it whenever you like and continue from where you left off.</p></div></li>
+  <li><b>v0.66</b><div><h3><span lang="tr">Ay ışığı ve yağmur</span><span lang="en">Moonlight and rain</span></h3><p lang="tr">Ay ışığı artık oyundaki saatle birlikte dönüyor, yağmur camlardan süzülüyor. Dışarıdaki gece artık yerinde durmuyor.</p>
+   <p lang="en">Moonlight now turns with the in-game clock, and rain runs down the windows. The night outside no longer stands still.</p></div></li>
+  <li><b>v0.63–0.69</b><div><h3><span lang="tr">Mühürlü kutu</span><span lang="en">The sealed box</span></h3><p lang="tr">Foreman sana KIT uygulamasını gönderiyor. Silahı, maskeyi, kıyafeti, ayakkabıyı ve aracı seçiyorsun. Sonra kapına mühürlü bir kutu bırakılıyor.</p>
+   <p lang="en">Foreman sends you the KIT app. Choose a weapon, mask, clothes, shoes and a vehicle. A sealed box is left at your door.</p></div></li>
+  <li><b>v0.62</b><div><h3><span lang="tr">Darkchat açıldı</span><span lang="en">Darkchat opens</span></h3><p lang="tr">Tor'un ardında bir karaborsa. Fiyatlar arz ve talebe göre oynuyor, çok hızlı kazanan da istemediği bir ilgiyi üzerine çekiyor.</p>
+   <p lang="en">A black market behind Tor. Prices follow supply and demand, and whoever earns too fast gets attention they did not ask for.</p></div></li>
+  <li><b>v0.60</b><div><h3><span lang="tr">İzlediğin yol</span><span lang="en">Your path, mapped</span></h3><p lang="tr">Her perdenin sonunda olanların akış şeması çıkıyor. Oyunun sonunda izlediğin yolun tamamını tek bir haritada görüyorsun.</p>
+   <p lang="en">Each act ends with a flowchart of what happened. At the end of the game you see the whole path you took.</p></div></li>
+  <li><b>v0.52–0.59</b><div><h3><span lang="tr">Kapıya gelenler</span><span lang="en">Visitors at the door</span></h3><p lang="tr">Kapına gelen herkes zili çalmıyor. Kimi beyzbol sopasıyla geliyor, kimi polis. İkisi de dışarıda beklemiyor.</p>
+   <p lang="en">Not everyone who comes to your door rings the bell. Some come with a baseball bat, some are the police, and neither waits outside.</p></div></li>
+ </ol>
 </div></section>
 
 <section id="wiki" class="alt"><div class="in">
  <h2>Wiki</h2>
- <p lang="tr">Karakterler, karanlık ağın hiyerarşisi, Red Room, kripto ekonomisi ve sonlar. Spoiler içerir.</p>
- <p lang="en">Characters, the network's hierarchy, the Red Room, the crypto economy and the endings. Contains spoilers. (Wiki is in Turkish for now.)</p>
+ <p lang="tr">Wiki karakterleri, ağı ve sonları anlatır. Spoiler içerir. Hikâyeyi kendin keşfetmek istiyorsan buradan ötesine geçme.</p>
+   <p lang="en">The wiki covers the characters, the network and the endings. It contains spoilers and is in Turkish for now.</p>
  <div class="wiki">
-  <a href="wiki.html#karakterler"><b><span lang="tr">Karakterler</span><span lang="en">Characters</span></b><span lang="tr">Mike, Chloe, Merih, Relay-04…</span><span lang="en">Mike, Chloe, Merih, Relay-04…</span></a>
-  <a href="wiki.html#hiyerarsi"><b><span lang="tr">Hiyerarşi</span><span lang="en">Hierarchy</span></b><span>Architect, Relay, Dron</span></a>
-  <a href="wiki.html#darkweb"><b>Dark web</b><span lang="tr">Tor, PassLock, gizli klasör</span><span lang="en">Tor, PassLock, the hidden folder</span></a>
-  <a href="wiki.html#sonlar"><b><span lang="tr">Sonlar</span><span lang="en">Endings</span></b><span lang="tr">Dikkat, spoiler</span><span lang="en">Spoilers ahead</span></a>
+  <a href="wiki.html#karakterler"><b><span lang="tr">Karakterler</span><span lang="en">Characters</span></b><span lang="tr">Hattın ucunda kim var</span><span lang="en">Who is on the line</span></a>
+  <a href="wiki.html#hiyerarsi"><b><span lang="tr">Hiyerarşi</span><span lang="en">Hierarchy</span></b><span lang="tr">Kim kime hesap verir</span><span lang="en">Who answers to whom</span></a>
+  <a href="wiki.html#darkweb"><b>Dark web</b><span lang="tr">Tor, Darkchat ve Red Room</span><span lang="en">Tor, Darkchat and Red Room</span></a>
+  <a href="wiki.html#sonlar"><b><span lang="tr">Sonlar</span><span lang="en">Endings</span></b><span lang="tr">Gece nasıl bitebilir</span><span lang="en">How the night can end</span></a>
  </div>
  <a class="btn r" href="wiki.html"><span lang="tr">Wiki'yi aç</span><span lang="en">Open the wiki</span></a>
 </div></section>
 
 <section id="iletisim"><div class="in">
  <h2><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
- <p lang="tr">Basın, iş birliği, hata bildirimi ya da sadece merhaba demek için:</p>
- <p lang="en">Press, collaboration, bug reports or just to say hello:</p>
+ <p lang="tr">Oyunla ilgili soru, basın ya da geri bildirim için bize yaz, cevap veririz.</p>
+   <p lang="en">Questions, press or feedback about the game. Write to us and we will answer.</p>
  <a class="mail" href="mailto:info@thedarkconnects.com">info@thedarkconnects.com</a>
 </div></section>
 
 <footer><div class="in">
  <span>© 2026 The Dark Connects</span>
- <span lang="tr">Windows için geliştiriliyor</span><span lang="en">In development for Windows</span>
+ <span><span lang="tr">Windows için geliştiriliyor</span><span lang="en">In development for Windows</span></span>
 </div></footer>
 
 <script>
@@ -213,24 +231,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  document.getElementById('prev').addEventListener('click',()=>step(-1));
  document.getElementById('next').addEventListener('click',()=>step(1));
  s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
- s.tabIndex=0;
- const L=[
-  ['0.69','Hedefin kapısında','Hedefin dairesi artık kendine ait bir ev. Vuruştan sonra karakter duvara çöküp "Ben ne yaptım?" diyor.','At the target\'s door','The target\'s apartment is now a home of its own. After the shot your character slides down the wall: "What have I done?"'],
-  ['0.68','Kan ve sonrası','Gerçekçi yere yığılma, duvara sıçrayan ve yerde yavaşça yayılan kan. Susturucu artık kapının önünde takılıyor.','Blood and aftermath','Realistic collapses, blood that splatters and slowly spreads. The silencer is now screwed on at the door.'],
-  ['0.67','Kaldığın yerden devam','Tam kayıt sistemi: görevler, telefonun tüm durumu, ışıklar ve konumun kaydediliyor. Gizli klasör 115 görsele çıktı.','Continue where you left off','Full save system: quests, the whole phone state, lights and your position are saved. The hidden folder now holds 115 images.'],
-  ['0.66','Ay ışığı ve yağmur','Mutfak penceresinden vuran ve saatle birlikte dönen ay ışığı. Camda gözyaşı şeklinde süzülen damlalar.','Moonlight and rain','Moonlight through the kitchen window that moves with the clock. Teardrop-shaped raindrops sliding down the glass.'],
-  ['0.64','Mühürlü kutu','Ağın gönderdiği ekipman özel bir kutuda geliyor. Koltuğa oturup her paketi tek tek açıyorsun.','The sealed box','The network\'s equipment arrives in a special box. You sit down and open every package one by one.'],
-  ['0.63','Kiralık katil','Architects\'in teklifi, Foreman ve KIT uygulaması. Ya da tersi: başına ödül konursa maskeli biri kapına gelir.','Contract killer','The Architects\' offer, the Foreman and the KIT app. Or the other way around: with a bounty on you, a masked man comes to your door.'],
-  ['0.62','Darkchat','Tor\'un içinde karaborsa: sohbet, değişen fiyatlar, teslim noktaları ve cüzdan.','Darkchat','A black market inside Tor: chat, shifting prices, dead drops and a wallet.'],
-  ['0.61','Kurye','Kurye artık gerçek animasyonlarla merdiveni çıkıyor, zile basıyor ve siparişini teslim ediyor.','The courier','The courier now climbs the stairs, rings the bell and hands over your order with real animations.'],
-  ['0.60','İzlediğin yol','Her sondan sonra kararlarını ve ulaştığın sonu gösteren tam ekran yol haritası.','The path you took','After every ending, a full-screen map of your choices and where they led.'],
-  ['0.59','Jason','Ona gerçeği söylersen elinde beyzbol sopasıyla kapına gelir.','Jason','Tell him the truth, and he comes to your door with a baseball bat.'],
-  ['0.55','Suikastçi','Islık çalarak binaya giren bir suikastçi ve kapı deliği. Bakarsan o da seni görür.','The assassin','An assassin who whistles his way up the stairs, and a peephole. If you look, he sees you too.'],
-  ['0.53','FaceTime','Telefona görüntülü arama geldi. Karşıdaki kişinin bağlantısı pek iyi değil.','FaceTime','Video calls on the phone. The connection on the other end is not great.'],
-  ['0.52','Şafak Operasyonu','Polis kapıyı kırıp içeri dalıyor.','Operation Dawn','The police break down the door.'],
-  ['0.46','Grafik menüsü','Ön ayarlar, 14 ayrı grafik ayarı, AMD FSR ve otomatik donanım algılama.','Graphics menu','Presets, 14 individual settings, AMD FSR and automatic hardware detection.']
- ];
- document.getElementById('log').innerHTML=L.map(([v,t1,d1,t2,d2])=>`<li><b>v${v}</b><div><h3><span lang="tr">${t1}</span><span lang="en">${t2}</span></h3><p lang="tr">${d1}</p><p lang="en">${d2}</p></div></li>`).join('');
+ s.tabIndex=0;;
 }
 </script>
 </body>
