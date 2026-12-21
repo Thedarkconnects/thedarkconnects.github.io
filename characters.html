@@ -100,17 +100,23 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 article{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 article.t{grid-template-columns:minmax(0,1fr)}
-article.you{grid-column:1/-1;grid-template-columns:minmax(0,30%) minmax(0,1fr)}
-article.you p{max-width:56ch}
+.g{padding-block:clamp(28px,3.4vw,46px)}
+.gh{font-size:clamp(24px,2.4vw,32px);margin:0 0 16px}
+.gt{color:var(--mut);margin:-8px 0 18px}
+.one article{grid-column:1/-1;grid-template-columns:minmax(0,21.5%) minmax(0,1fr)}
+.one article.t{grid-template-columns:minmax(0,1fr)}
+.one article p{max-width:60ch}
+.dark{background:#0b0505;border-top:1px solid #4a1615;margin-top:clamp(20px,3vw,40px);padding-block:clamp(40px,5vw,72px)}
+.dark article{background:#120b0b;border-color:#2c1514}
 article .src{font-size:14px;margin-top:12px}
 article img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;display:block}
 article>div{padding:clamp(18px,2vw,28px);align-self:end}
-article h2{font-size:clamp(28px,2.6vw,36px);margin:0 0 4px}
+article h3{font-size:clamp(28px,2.6vw,36px);margin:0 0 4px}
 article p{margin:0;color:var(--mut);font-size:16px}
 article .role{color:#ee4b48;font-weight:600;margin-bottom:12px}
 .note{color:var(--mut);font-size:15px;margin:0 0 16px}
-@media(max-width:860px){article.you{grid-template-columns:minmax(0,44%) minmax(0,1fr)}.cast{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){article,article.you{grid-template-columns:minmax(0,1fr)}article img{aspect-ratio:1/1;object-position:50% 25%}}
+@media(max-width:860px){.one article{grid-template-columns:minmax(0,44%) minmax(0,1fr)}.cast{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){article,.one article{grid-template-columns:minmax(0,1fr)}article img{aspect-ratio:1/1;object-position:50% 25%}}
 </style>
 </head>
 <body>
@@ -134,18 +140,24 @@ article .role{color:#ee4b48;font-weight:600;margin-bottom:12px}
  <p lang="tr">Bazıları arar. Bazıları kapıya gelir. Hangisinin ne yapacağını sen seçmezsin.</p><p lang="en">Some of them call. Some of them come to the door. You will not get to choose which.</p>
 </div></header>
 
-<section style="padding-top:20px"><div class="in">
- <p class="note" lang="tr">Aksi belirtilmedikçe konsept görselidir, oyun içi görüntü değildir.</p><p class="note" lang="en">Concept art, not in-game footage, unless marked otherwise.</p>
- <div class="cast">
- <article class="you"><img src="img/c_oyuncu.jpg" alt="The player, still from an in-game video call"><div><h2><span lang="tr">Sen</span><span lang="en">You</span></h2><p class="role"><span lang="tr">Telefonun yeni sahibi</span><span lang="en">The new owner of the phone</span></p><p lang="tr">İkinci el bir telefona 40 dolar verdin. Sonra biri arayıp geri almak için 400 dolar teklif etti. Her görüntülü aramada köşede kendi yüzünü görüyorsun. Ona bakan tek kişi sen değilsin.</p><p lang="en">You paid 40 dollars for a second-hand phone. Then someone called and offered 400 to get it back. You see your own face in the corner of every video call. You are not the only one looking at it.</p><p class="src" lang="tr">Oyundaki görüntülü aramalardan.</p><p class="src" lang="en">From the video calls in the game.</p></div></article>
- <article><img src="img/c_lullaby2.jpg" alt="Lullaby, concept art" loading="lazy"><div><h2><span lang="tr">Lullaby</span><span lang="en">Lullaby</span></h2><p class="role"><span lang="tr">Ağın suikastçisi</span><span lang="en">The network's assassin</span></p><p lang="tr">Onu görmeden önce duyarsın. Yukarı çıkarken ıslık çalar. Yanlış bir kod ya da cevapsız kalan bir mesaj onu yollamaya yeter.</p><p lang="en">You hear him before you see him. He whistles on the way up. A wrong code or an unanswered message is enough to send him.</p></div></article>
- <article><img src="img/c_jason2.jpg" alt="Jason, concept art" loading="lazy"><div><h2><span lang="tr">Jason</span><span lang="en">Jason</span></h2><p class="role"><span lang="tr">Mike'ı arıyor</span><span lang="en">Looking for Mike</span></p><p lang="tr">Bu telefonun senden önceki sahibinden yardım istiyordu. Elinde bir beyzbol sopası var ve gerçeği duymayı iyi karşılamıyor.</p><p lang="en">He wanted help from the man who owned this phone before you. He carries a baseball bat, and he does not take the truth well.</p></div></article>
- <article><img src="img/c_chloe.jpg" alt="Chloe, still from an in-game video call" loading="lazy"><div><h2><span lang="tr">Chloe</span><span lang="en">Chloe</span></h2><p class="role"><span lang="tr">Sevgilin</span><span lang="en">Your girlfriend</span></p><p lang="tr">Gecen nasıl geçiyor diye görüntülü arar. Ne satın aldığından da, artık ikinize birden kimin baktığından da haberi yok.</p><p lang="en">She video calls to ask how your night is going. She has no idea what you bought, or who is now looking at both of you.</p><p class="src" lang="tr">Oyundaki görüntülü aramalardan.</p><p class="src" lang="en">From the video calls in the game.</p></div></article>
- <article><img src="img/c_relay.jpg" alt="Relay, concept art" loading="lazy"><div><h2><span lang="tr">Relay</span><span lang="en">Relay</span></h2><p class="role"><span lang="tr">Aracı</span><span lang="en">The go-between</span></p><p lang="tr">Relay'ler, hiç karşılaşmaması gereken insanlar arasında iş taşır. Mike onlardan biriydi. Onun telefonu şimdi senin elinde.</p><p lang="en">Relays carry things between people who should never meet. Mike was one of them. You are holding his phone.</p></div></article>
- <article><img src="img/c_dron.jpg" alt="Dron, concept art" loading="lazy"><div><h2><span lang="tr">Dron</span><span lang="en">Dron</span></h2><p class="role"><span lang="tr">Saha işçisi</span><span lang="en">Field worker</span></p><p lang="tr">Sokaktaki işi yapanlar. Nedenini sormazlar, onlara da söylenmez.</p><p lang="en">The ones who do the work out in the street. They do not ask why, and they are not told.</p></div></article>
- <article class=t><div><h2><span lang="tr">Architect</span><span lang="en">Architect</span></h2><p class="role"><span lang="tr">Onaylar. İş teklif eder.</span><span lang="en">Approves. Offers work.</span></p><p lang="tr">Ağda hiçbir şey bir Architect onaylamadan yürümez. Biri sana yazdığında bu bir sohbet değildir. Bir tekliftir.</p><p lang="en">Nothing in the network moves without an Architect signing off. When one of them writes to you, it is not a conversation. It is an offer.</p></div></article>
- </div>
-</div></section>
+<div class="in"><p class="note" lang="tr">Aksi belirtilmedikçe konsept görselidir, oyun içi görüntü değildir.</p><p class="note" lang="en">Concept art, not in-game footage, unless marked otherwise.</p></div>
+ <section class="g "><div class="in"><h2 class="gh"><span lang="tr">İkiniz</span><span lang="en">The two of you</span></h2><div class="cast">
+ <article><img src="img/c_oyuncu.jpg" alt="You, still from an in-game video call" loading="lazy"><div><h3><span lang="tr">Sen</span><span lang="en">You</span></h3><p class="role"><span lang="tr">Telefonun yeni sahibi</span><span lang="en">The new owner of the phone</span></p><p lang="tr">İkinci el bir telefona 40 dolar verdin. Sonra biri arayıp geri almak için 400 dolar teklif etti. Her görüntülü aramada köşede kendi yüzünü görüyorsun. Ona bakan tek kişi sen değilsin.</p><p lang="en">You paid 40 dollars for a second-hand phone. Then someone called and offered 400 to get it back. You see your own face in the corner of every video call. You are not the only one looking at it.</p><p class="src" lang="tr">Oyundaki görüntülü aramalardan.</p><p class="src" lang="en">From the video calls in the game.</p></div></article>
+ <article><img src="img/c_chloe.jpg" alt="Chloe, still from an in-game video call" loading="lazy"><div><h3><span lang="tr">Chloe</span><span lang="en">Chloe</span></h3><p class="role"><span lang="tr">Sevgilin</span><span lang="en">Your girlfriend</span></p><p lang="tr">Gecen nasıl geçiyor diye görüntülü arar. Ne satın aldığından da, artık ikinize birden kimin baktığından da haberi yok.</p><p lang="en">She video calls to ask how your night is going. She has no idea what you bought, or who is now looking at both of you.</p><p class="src" lang="tr">Oyundaki görüntülü aramalardan.</p><p class="src" lang="en">From the video calls in the game.</p></div></article>
+ </div></div></section>
+ <section class="g one"><div class="in"><h2 class="gh"><span lang="tr">Senin yanında olan</span><span lang="en">On your side</span></h2><div class="cast">
+ <article class=t><div><h3><span lang="tr">Merih</span><span lang="en">Merih</span></h3><p class="role"><span lang="tr">Liseden can dostun</span><span lang="en">Your friend since high school</span></p><p lang="tr">Siber güvenlikten anlar, her şeyi ilk ona anlatırsın. Bulaşma der. Sonra yine de yardım eder.</p><p lang="en">He knows his way around security, and he is the first one you tell. He says to stay out of it. Then he helps you anyway.</p></div></article>
+ </div></div></section>
+ <section class="g one"><div class="in"><h2 class="gh"><span lang="tr">Kimsenin tarafında olmayan</span><span lang="en">On nobody's side</span></h2><div class="cast">
+ <article><img src="img/c_jason2.jpg" alt="Jason, concept art" loading="lazy"><div><h3><span lang="tr">Jason</span><span lang="en">Jason</span></h3><p class="role"><span lang="tr">Mike'ı arıyor</span><span lang="en">Looking for Mike</span></p><p lang="tr">Bu telefonun senden önceki sahibinden yardım istiyordu. Elinde bir beyzbol sopası var ve gerçeği duymayı iyi karşılamıyor.</p><p lang="en">He wanted help from the man who owned this phone before you. He carries a baseball bat, and he does not take the truth well.</p></div></article>
+ </div></div></section>
+ <section class="g dark"><div class="in"><h2 class="gh"><span lang="tr">Karanlık taraf</span><span lang="en">The dark side</span></h2><p class=gt lang="tr">Birbirlerini yalnızca kod adlarıyla tanırlar.</p><p class=gt lang="en">They only know each other by code names.</p><div class="cast">
+ <article><img src="img/c_architect.jpg" alt="Architect, concept art" loading="lazy"><div><h3><span lang="tr">Architect</span><span lang="en">Architect</span></h3><p class="role"><span lang="tr">Onaylar. İş teklif eder.</span><span lang="en">Approves. Offers work.</span></p><p lang="tr">Ağda hiçbir şey bir Architect onaylamadan yürümez. Biri sana yazdığında bu bir sohbet değildir. Bir tekliftir.</p><p lang="en">Nothing in the network moves without an Architect signing off. When one of them writes to you, it is not a conversation. It is an offer.</p></div></article>
+ <article><img src="img/c_lullaby2.jpg" alt="Lullaby, concept art" loading="lazy"><div><h3><span lang="tr">Lullaby</span><span lang="en">Lullaby</span></h3><p class="role"><span lang="tr">Ağın suikastçisi</span><span lang="en">The network's assassin</span></p><p lang="tr">Onu görmeden önce duyarsın. Yukarı çıkarken ıslık çalar. Yanlış bir kod ya da cevapsız kalan bir mesaj onu yollamaya yeter.</p><p lang="en">You hear him before you see him. He whistles on the way up. A wrong code or an unanswered message is enough to send him.</p></div></article>
+ <article><img src="img/c_relay.jpg" alt="Relay, concept art" loading="lazy"><div><h3><span lang="tr">Relay</span><span lang="en">Relay</span></h3><p class="role"><span lang="tr">Aracı</span><span lang="en">The go-between</span></p><p lang="tr">Relay'ler, hiç karşılaşmaması gereken insanlar arasında iş taşır. Mike onlardan biriydi. Onun telefonu şimdi senin elinde.</p><p lang="en">Relays carry things between people who should never meet. Mike was one of them. You are holding his phone.</p></div></article>
+ <article><img src="img/c_dron.jpg" alt="Dron, concept art" loading="lazy"><div><h3><span lang="tr">Dron</span><span lang="en">Dron</span></h3><p class="role"><span lang="tr">Saha işçisi</span><span lang="en">Field worker</span></p><p lang="tr">Sokaktaki işi yapanlar. Nedenini sormazlar, onlara da söylenmez.</p><p lang="en">The ones who do the work out in the street. They do not ask why, and they are not told.</p></div></article>
+ </div></div></section>
+
 
 <footer><div class="in">
  <span>© 2026 The Dark Connects</span>
