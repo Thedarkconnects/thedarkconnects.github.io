@@ -37,11 +37,12 @@ nav .in{display:flex;align-items:center;gap:6px;min-height:60px}
 #lang:focus-visible{outline:2px solid var(--red)}
 @media(max-width:700px){.links{display:none}}
 
-.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#000 url(img/kapi_deligi.jpg) center 40%/cover no-repeat}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#000 url(img/kapi_deligi.jpg) 20vw 40%/auto 112% no-repeat}
+@media(max-width:900px){.hero{background-position:center 0;background-size:auto 75%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(7,7,7,.95) 92%)}
 .hero .in{position:relative;z-index:1;width:100%;padding-block:0 clamp(40px,7vw,90px)}
 .logo{font-size:clamp(46px,9vw,112px);margin:0;letter-spacing:.01em}
-.logo img{display:block;width:min(560px,86vw);height:auto;mix-blend-mode:screen}
+.logo img{display:block;width:min(560px,86vw);height:auto}
 .sub{font-size:clamp(18px,2vw,22px);color:var(--mut);max-width:44ch;margin:18px 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
@@ -55,14 +56,14 @@ nav .in{display:flex;align-items:center;gap:6px;min-height:60px}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .two img{width:100%;border-radius:6px;display:block}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:44px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px;margin-top:44px}
 .feats div{border-top:2px solid var(--red);padding-top:14px}
 .feats p{color:var(--mut);font-size:16px}
 
 .video{aspect-ratio:16/9;width:100%;border-radius:6px;background:#000 url(img/koridor.jpg) center/cover;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
 .video::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .video p{position:relative;margin:0;text-align:center;font-family:Oswald,sans-serif;font-size:clamp(22px,3vw,32px)}
-.video p small{display:block;font-family:"Source Sans 3",sans-serif;font-size:16px;color:var(--mut);margin-top:6px}
+.video p small{display:block;font-family:"Source Sans 3",sans-serif;font-size:16px;color:var(--ink);margin-top:6px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
@@ -79,6 +80,7 @@ nav .in{display:flex;align-items:center;gap:6px;min-height:60px}
 .wiki a{display:block;padding:18px;border:1px solid var(--line);background:var(--card);border-radius:6px;text-decoration:none}
 .wiki a b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:20px}
 .wiki a span{color:var(--mut);font-size:15px}
+.wiki a b span{color:inherit;font-size:inherit}
 .wiki a:hover{border-color:var(--red)}
 .mail{font-family:Oswald,sans-serif;font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:2px solid var(--red);overflow-wrap:anywhere}
 .log{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
