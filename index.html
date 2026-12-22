@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Dark Connects: Lost Phone</title>
-<meta name="claude:search" content="Official website draft for The Dark Connects: Lost Phone (Kayıp Telefon), a first-person psychological horror game. Visitors read about the story, watch the trailer, browse screenshots, open the wiki and find the contact address. Black page with a door peephole image, off-white type and a blood-red accent, switchable between Turkish and English.">
-<meta name="description" content="The Dark Connects: Lost Phone is a first-person psychological horror game for Windows. You bought a used phone for $40. Its network has noticed you.">
+<meta name="claude:search" content="Official website draft for The Dark Connects: Lost Phone (Kayıp Telefon), a first-person psychological thriller with a branching narrative. Visitors read about the story, watch the trailer, browse screenshots, open the wiki and find the contact address. Black page with a door peephole image, off-white type and a blood-red accent, switchable between Turkish and English.">
+<meta name="description" content="A first-person psychological thriller with a branching narrative, set over one night in a single apartment and inside a stolen phone.">
 <meta property="og:title" content="The Dark Connects: Lost Phone">
+<meta property="og:description" content="A first-person psychological thriller with a branching narrative, set over one night in a single apartment and inside a stolen phone.">
 <meta property="og:image" content="https://thedarkconnects.com/img/giris2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -91,6 +92,11 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .log b{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;color:var(--red)}
 .log h3{font-size:20px;margin:0 0 4px}
 .log p{margin:0;color:var(--mut);font-size:16px}
+.tanim{font-size:clamp(20px,2vw,24px);line-height:1.4}
+.tur{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px}
+.tur li{border:1px solid var(--line);border-radius:4px;padding:3px 11px;font-size:15px;color:var(--mut)}
+.tur li:first-child{border-color:var(--red);color:var(--ink)}
+.gelen{margin-top:clamp(48px,6vw,80px)}.gelen .feats{margin-top:24px}.gelen .feats div{border-top-color:var(--line)}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -127,8 +133,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="two">
   <div>
    <h2><span lang="tr">Ucuz bir telefon, pahalı bir geçmiş</span><span lang="en">A cheap phone with an expensive past</span></h2>
-   <p lang="tr">Lost Phone (Kayıp Telefon), Windows için geliştirilen tek kişilik, birinci şahıs bir psikolojik korku oyunu. Yağmurlu bir gecede, eskiden Mike adında birine ait olan telefonu açıyorsun. İçinden 542,85 BTC'lik bir cüzdan, şifreli sohbetler, gizli bir klasör ve Tor çıkıyor. Hepsi, kaçırdığı insanları Red Room adlı canlı yayında satan bir ağa uzanıyor.</p>
-   <p lang="en">Lost Phone is a single-player, first-person psychological horror game in development for Windows. On a rainy night you open a phone that once belonged to a man named Mike. Inside: a wallet holding 542.85 BTC, encrypted chats, a hidden folder and Tor. They lead to a network that sells kidnapped people on a live stream called Red Room.</p>
+   <p lang="tr" class="tanim">Tek gecede, bir apartman dairesinde ve çalıntı bir telefonun içinde geçen, seçimlere göre dallanan birinci şahıs psikolojik gerilim.</p>
+   <p lang="en" class="tanim">A first-person psychological thriller with a branching narrative, set over one night in a single apartment and inside a stolen phone.</p>
+   <ul class="tur" lang="tr"><li>Psikolojik gerilim</li><li>Korku</li><li>Dallanan hikâye</li><li>Tek kişilik</li><li>Windows</li></ul>
+   <ul class="tur" lang="en"><li>Psychological thriller</li><li>Horror</li><li>Branching narrative</li><li>Single-player</li><li>Windows</li></ul>
+   <p lang="tr">Yağmurlu bir gecede, eskiden Mike adında birine ait olan telefonu açıyorsun. İçinden 542,85 BTC'lik bir cüzdan, şifreli sohbetler, gizli bir klasör ve Tor çıkıyor. Hepsi, kaçırdığı insanları Red Room adlı canlı yayında satan bir ağa uzanıyor.</p>
+   <p lang="en">On a rainy night you open a phone that once belonged to a man named Mike. Inside: a wallet holding 542.85 BTC, encrypted chats, a hidden folder and Tor. They lead to a network that sells kidnapped people on a live stream called Red Room.</p>
    <p lang="tr">Oyun seçtiklerini unutmaz. Doğruyu söyle ya da yalan söyle, öde ya da reddet, konuş ya da sus. Sonuçları sonradan gelir ve bu gecenin birden fazla sonu var.</p>
    <p lang="en">The game remembers what you choose. Tell the truth or lie, pay or refuse, speak up or stay quiet. The consequences arrive later, and there is more than one way for the night to end.</p>
   </div>
@@ -147,6 +157,19 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <p lang="en">Tor opens a black market where prices move with supply and demand. Earn too fast and you become a target. The network has its own offer: pay, kill for them, or refuse.</p></div>
   <div><h3><span lang="tr">Apartman uyumuyor</span><span lang="en">The building is awake</span></h3><p lang="tr">Her sesin bir yönü var ve duvarın ardından boğuk gelir. Yağmur camdan süzülür. Karşı binanın pencerelerinde hayat sürer. Ay ışığı saatle birlikte döner.</p>
    <p lang="en">Every sound has a direction and comes muffled through walls. Rain runs down the glass. Windows across the street have lives in them. Moonlight turns with the clock.</p></div>
+ </div>
+ <div class="gelen">
+  <h2><span lang="tr">Geliyor</span><span lang="en">Coming</span></h2>
+  <p lang="tr">Bunlar üzerinde çalışılıyor, şu anki sürümde yoklar.</p>
+  <p lang="en">These are in the works and not in the current version.</p>
+  <div class="feats">
+   <div><h3><span lang="tr">Yedi perdelik gece</span><span lang="en">A night in seven acts</span></h3><p lang="tr">Hikâye baştan yazıldı. Yedi perde var ve bir perdede söylediğin, sonrakinde karşına çıkıyor.</p>
+    <p lang="en">The story has been rewritten in seven acts. What you say in one comes back in another.</p></div>
+   <div><h3><span lang="tr">Yeni saklanma yerleri</span><span lang="en">More places to hide</span></h3><p lang="tr">Yatak odasında saklanacak yeni yerler. Seni arayanlar da oralara bakacak.</p>
+    <p lang="en">New places to hide in the bedroom. Whoever is looking for you will check them too.</p></div>
+   <div><h3><span lang="tr">Online</span><span lang="en">Online</span></h3><p lang="tr">Darknet pazarında alıcı da satıcı da gerçek oyuncular olacak. Bir de ilan panosu var: oyuncular birbirine kiralık katil tutabilecek.</p>
+    <p lang="en">A darknet market where buyers and sellers are real players. And a contract board, where players can hire a killer for one another.</p></div>
+  </div>
  </div>
 </div></section>
 
