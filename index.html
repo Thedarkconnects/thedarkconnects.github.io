@@ -68,6 +68,8 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .video::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 .video p{position:relative;margin:0;text-align:center;font-family:Oswald,sans-serif;font-size:clamp(22px,3vw,32px)}
 .video p small{display:block;font-family:"Source Sans 3",sans-serif;font-size:16px;color:var(--ink);margin-top:6px}
+.video+p{margin-top:14px}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
@@ -110,7 +112,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="links">
   <a href="#oyun"><span lang="tr">Oyun</span><span lang="en">Game</span></a>
   <a href="characters.html"><span lang="tr">Karakterler</span><span lang="en">Characters</span></a>
-  <a href="#fragman"><span lang="tr">Fragman</span><span lang="en">Trailer</span></a>
+  <a href="#fragman"><span lang="tr">Video</span><span lang="en">Video</span></a>
   <a href="#galeri"><span lang="tr">Görseller</span><span lang="en">Screenshots</span></a>
   <a href="#yenilikler"><span lang="tr">Yenilikler</span><span lang="en">Updates</span></a>
   <a href="#wiki">Wiki</a>
@@ -179,10 +181,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section id="fragman" class="alt"><div class="in">
- <h2><span lang="tr">Fragman</span><span lang="en">Trailer</span></h2>
- <!-- Fragman hazır olunca aşağıdaki <p> yerine YouTube kodu gelecek:
- <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Trailer" allowfullscreen></iframe> -->
- <div class="video"><p><span lang="tr">Fragman henüz yok</span><span lang="en">No trailer yet</span><small><span lang="tr">Burada henüz gösterilecek bir şey yok.</span><span lang="en">There is nothing to show here yet.</span></small></p></div>
+ <h2><span lang="tr">Oyundan bir an</span><span lang="en">A moment from the game</span></h2>
+ <!-- Fragman hazır olunca başlık "Fragman / Trailer" olur, YouTube kodu <video> yerine gelir:
+ <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Trailer" allowfullscreen></iframe></div> -->
+ <div class="video"><video src="video/pikap89.mp4" poster="img/pikap_video89.jpg" controls playsinline preload="none" aria-label="Choosing a record and playing it on the turntable"></video></div>
+ <p lang="tr">Sandıktan bir plak seçiyor, pikaba koyuyorsun. İğne iniyor, Beethoven çalıyor. Görüntü oyunun içinden, sesi açık izle.</p>
+   <p lang="en">You pick a record from the crate and put it on. The needle comes down and Beethoven plays. Captured in the game, best with sound on.</p>
 </div></section>
 
 <section id="galeri"><div class="in">
@@ -200,7 +204,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <figure><img src="img/kurdele78.jpg" alt="A suit, tied with a red ribbon" loading="lazy"><figcaption><span lang="tr">Kırmızı kurdeleyle bağlanmış bir takım elbise</span><span lang="en">A suit, tied with a red ribbon</span></figcaption></figure>
   <figure><img src="img/polis75.jpg" alt="Police, coming through the front door" loading="lazy"><figcaption><span lang="tr">Polis, dış kapıdan girerken</span><span lang="en">Police, coming through the front door</span></figcaption></figure>
   <figure><img src="img/ay88.jpg" alt="Moonlight on the living room floor" loading="lazy"><figcaption><span lang="tr">Salonun zemininde ay ışığı</span><span lang="en">Moonlight on the living room floor</span></figcaption></figure>
-  <figure><img src="img/plak86.jpg" alt="A record goes on the turntable" loading="lazy"><figcaption><span lang="tr">Pikaba bir plak konuyor</span><span lang="en">A record goes on the turntable</span></figcaption></figure>
   <figure><img src="img/stiletto78.jpg" alt="Stiletto" loading="lazy"><figcaption>Stiletto</figcaption></figure>
   <figure><img src="img/yatak_odasi78.jpg" alt="The bedroom and the balcony door" loading="lazy"><figcaption><span lang="tr">Yatak odası ve balkon kapısı</span><span lang="en">The bedroom and the balcony door</span></figcaption></figure>
  </div>
