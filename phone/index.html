@@ -136,7 +136,7 @@ h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:ba
 
 <script>
 // Address the mail form posts to. While it is empty the form stays hidden.
-const MAIL_ACTION = '';
+const MAIL_ACTION = 'https://app.kit.com/forms/10385028/subscriptions';
 // Shows the mail form without sending anything, so its look can be checked.
 const PREVIEW = false;
 
@@ -385,8 +385,11 @@ form.onsubmit = async e => {
   if (!MAIL_ACTION) { m.textContent = T.mOff; return; }
   if (form.web.value) return;
   try {
-    const r = await fetch(MAIL_ACTION, { method: 'POST', body: new URLSearchParams({ email: form.email.value }), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw 0; form.querySelector('.f').hidden = true; m.textContent = T.mOk;
+    const r = await fetch(MAIL_ACTION, { method: 'POST', body: new URLSearchParams({ email_address: form.email.value }), headers: { Accept: 'application/json' } });
+    const d = await r.json();
+    // Kit sometimes asks a visitor to pass its own robot check on its page.
+    if (d.status === 'quarantined' && d.url) { location.href = d.url; return; }
+    if (!r.ok || d.status !== 'success') throw 0; form.querySelector('.f').hidden = true; m.textContent = T.mOk;
   } catch (x) { m.textContent = T.mBad; }
 };
 </script>

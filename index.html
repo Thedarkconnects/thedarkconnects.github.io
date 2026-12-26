@@ -51,6 +51,7 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .cikis{font-weight:600;letter-spacing:.04em}
 #takip p{max-width:62ch}
 #takip .btns{margin-top:20px}
+.demo{margin:0 0 22px;max-width:460px}.demo h2{font-size:20px;margin:0 0 10px}.demo div{display:flex;gap:10px;flex-wrap:wrap}.demo input{flex:1;min-width:200px;min-height:48px;background:#111c;color:inherit;font:inherit;border:1px solid #6a6363;border-radius:4px;padding:0 14px}.demo button{font:inherit;font-weight:600;cursor:pointer;min-height:48px}.demo small{display:block;margin-top:8px;font-size:13px;opacity:.75}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
 .btn.r{background:var(--red);border-color:var(--red);color:#fff}
@@ -139,6 +140,13 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
   <h1 class="logo"><img src="img/logo.png" alt="The Dark Connects: Lost Phone"></h1>
   <p class="sub"><span lang="tr">İkinci el bir telefona kırk sterlin verdin. Sonra biri aradı ve geri almak için dört yüz sterlin teklif etti. İçinde kalanlar, hiçbir şeyini kaybetmeyen insanlara ait.</span><span lang="en">You paid forty pounds for a second-hand phone. Then someone called and offered four hundred to get it back. What is still on it belongs to people who do not lose things.</span></p>
   <p class="cikis"><span lang="tr">Windows için, 2027</span><span lang="en">Coming to Windows in 2027</span></p>
+  <form class="demo" id="demo" action="https://app.kit.com/forms/10385028/subscriptions" method="post">
+   <h2><span lang="tr">Demoyu ilk oynayan sen ol</span><span lang="en">Be the first to play the demo</span></h2>
+   <div><input type="email" name="email_address" required autocomplete="email" placeholder="email@example.com" aria-label="Email"><button class="btn r"><span lang="tr">Haber ver</span><span lang="en">Notify me</span></button></div>
+   <p class="ok" hidden><span lang="tr">Listedesin. Demo hazır olunca sana yazacağız.</span><span lang="en">You are on the list. We will write when the demo is ready.</span></p>
+   <p class="bad" hidden><span lang="tr">Gönderilemedi. Lütfen yeniden dene.</span><span lang="en">That did not go through. Please try again.</span></p>
+   <small><span lang="tr">Adresini yalnız demo ve oyun haberleri için kullanırız, Kit adlı mail servisinde saklanır. Her mailde listeden çıkma bağlantısı var.</span><span lang="en">We only use your address for demo and game news. It is stored by our mail service, Kit. Every email has an unsubscribe link.</span></small>
+  </form>
   <div class="btns">
    <a class="btn r" href="#oyun"><span lang="tr">Oyunu tanı</span><span lang="en">About the game</span></a>
    <a class="btn" href="phone/"><span lang="tr">Bir telefon buldun. Aç.</span><span lang="en">You found a phone. Unlock it.</span></a>
@@ -356,6 +364,11 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  // Site her zaman İngilizce açılır; ziyaretçi dili değiştirirse seçimi hatırlanır.
  try{if(localStorage.getItem('tdc-lang-choice')==='tr')h.lang='tr'}catch(e){}
  b.addEventListener('click',()=>{h.lang=h.lang==='tr'?'en':'tr';try{localStorage.setItem('tdc-lang-choice',h.lang)}catch(e){}});
+ const f=document.getElementById('demo');
+ f.addEventListener('submit',async e=>{e.preventDefault();const q=c=>f.querySelector(c);q('.bad').hidden=true;
+  try{const r=await fetch(f.action,{method:'POST',body:new URLSearchParams({email_address:f.email_address.value}),headers:{Accept:'application/json'}}),d=await r.json();
+   if(d.status==='quarantined'&&d.url){location.href=d.url;return}
+   if(!r.ok||d.status!=='success')throw 0;q('div').hidden=true;q('.ok').hidden=false}catch(x){q('.bad').hidden=false}});
  const s=document.getElementById('shots'),step=d=>s.scrollBy({left:d*s.firstElementChild.offsetWidth,behavior:'smooth'});
  document.getElementById('prev').addEventListener('click',()=>step(-1));
  document.getElementById('next').addEventListener('click',()=>step(1));
