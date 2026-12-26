@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You found a phone | The Dark Connects: Lost Phone</title>
+<meta name="description" content="A two-minute interactive scene from The Dark Connects: Lost Phone, a psychological thriller for Windows.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070707'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d0201f'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://thedarkconnects.com/phone/">
+<meta property="og:title" content="You found a phone. Unlock it.">
+<meta property="og:description" content="A two-minute interactive scene from The Dark Connects: Lost Phone.">
+<meta property="og:image" content="https://thedarkconnects.com/phone/img/hall.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070707;--ink:#ece7e1;--mut:#a59d96;--red:#d0201f;--scr:#0a0b10;--bar:#12141d;--card:#181a26;--line:#242736;--blue:#8fb0ff;--sys:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",var(--sys);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+.site{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));right:12px;padding:7px 12px;border:1px solid #4a4545;border-radius:6px;background:#070707d9;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.2}
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 28px;overflow:auto;z-index:20;background:var(--bg)}
+.full>*{flex:none}
+.tag{border:1px solid var(--red);color:#ff8d88;padding:5px 12px;border-radius:4px;font-weight:600;margin:0 0 22px}
+#start h1{font-size:clamp(40px,11vw,68px);line-height:1.05}
+#start p.t{max-width:34ch;color:var(--mut);font-size:18px;line-height:1.5;margin:18px 0 28px}
+.btn{background:var(--red);color:#fff;font-weight:600;font-size:18px;padding:14px 26px;border-radius:5px;text-decoration:none;display:inline-block;text-align:center}
+.btn.o{background:none;border:1px solid var(--ink)}
+.small{font-size:15px;color:var(--mut)}
+#room{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#17120f,#070707 65%)}
+#ph{position:relative;width:100%;height:100%;background:var(--scr);font-family:var(--sys);overflow:hidden;display:flex;flex-direction:column;container-type:size}
+@media (min-width:600px) and (min-height:480px){#ph{width:min(400px,calc((100vh - 40px)*.48));height:min(834px,calc(100vh - 40px));min-width:300px;border-radius:46px;border:3px solid #2b2d38;box-shadow:0 0 0 7px #050506,0 30px 90px #000}
+ .st{padding-top:14px!important}.cam{display:block!important}.st .site-gap{display:none}}
+.cam{display:none;position:absolute;top:13px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#000;z-index:9}
+.st{flex:none;display:flex;gap:10px;align-items:center;padding:max(16px,env(safe-area-inset-top)) 24px 8px;font-size:15px;font-weight:600;z-index:3;min-height:40px}
+.st .site-gap{width:118px}.st i{flex:1}
+.bat{width:25px;height:12px;border:1px solid #ddd;border-radius:3px;padding:1px}.bat b{display:block;height:100%;width:84%;background:#4ade80;border-radius:1px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.hd{flex:none;display:flex;align-items:center;gap:16px;padding:8px 18px 13px;background:var(--bar);border-bottom:1px solid var(--line);font-weight:600;font-size:18px;min-height:52px}
+.hd button{color:var(--blue);font-weight:400;padding:7px 4px}
+.bd{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 30px;overscroll-behavior:contain}
+/* lock */
+#lock{background:linear-gradient(#0a0b10a0,#0a0b10d8),url(img/street.jpg) center/cover;margin-top:-48px;padding-top:48px}
+.clk{text-align:center;font-size:74px;font-weight:300;line-height:1;margin:22px 0 4px;font-variant-numeric:tabular-nums}
+.day{text-align:center;color:#d5d2d8;margin:0 0 18px;font-size:16px}
+.nt{background:#20222fe8;border-radius:16px;padding:11px 14px;margin:0 14px 8px;display:block;width:calc(100% - 28px);font-size:15px;line-height:1.35}
+.nt small{display:flex;justify-content:space-between;color:#a9acbd;font-size:13px;margin-bottom:2px}
+.nt b{display:block;font-weight:600}
+#pad{margin-top:auto;padding:8px 0 max(16px,env(safe-area-inset-bottom));text-align:center}
+#msg{min-height:22px;font-size:15px;color:#e4e1e6;margin:0 12px 8px}
+.dots{display:flex;gap:18px;justify-content:center;margin-bottom:12px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff}.dots i.on{background:#fff}
+.keys{display:grid;grid-template-columns:repeat(3,min(66px,7.8cqh));gap:min(10px,1.1cqh) 24px;justify-content:center}
+.keys button{aspect-ratio:1;border-radius:50%;background:#ffffff1f;font-size:min(27px,3.6cqh);text-align:center}.keys button:active{background:#ffffff55}
+.keys .x{background:none;font-size:14px}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+/* home */
+#home{background:linear-gradient(#0a0b1070,#0a0b10c0),url(img/hall.jpg) 50% center/cover;margin-top:-48px;padding-top:48px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;padding:20px 12px;margin-top:auto;margin-bottom:26px}
+.apps button{text-align:center;font-size:13px;position:relative;text-shadow:0 1px 3px #000}
+.ic{width:58px;height:58px;border-radius:15px;margin:0 auto 6px;display:grid;place-items:center}
+.ic svg{width:32px;height:32px;fill:#fff}
+.n{position:absolute;top:-6px;left:calc(50% + 16px);background:#e5342f;border-radius:20px;min-width:22px;height:22px;line-height:22px;font-weight:600;text-align:center;padding:0 5px}
+.ask{margin:26px 22px 0;color:#e8e5ea;font-size:16px;text-align:center;text-shadow:0 1px 4px #000}
+/* lists */
+.row{display:flex;width:100%;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:19px;background:#383c50}
+.row span{min-width:0;flex:1}.row b{display:block;font-weight:600}.row em{display:block;font-style:normal;color:#a3a7b9;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row time{font-size:13px;color:#8d91a5}.row.new em{color:#fff;font-weight:600}
+.dt{text-align:center;color:#8d91a5;font-size:13px;margin:14px 0 8px}
+.m{max-width:80%;width:fit-content;background:#22253a;border-radius:16px 16px 16px 5px;padding:9px 13px;margin:0 0 7px;line-height:1.38;font-size:16px}
+.m.me{margin-left:auto;background:#2456c8;border-radius:16px 16px 5px 16px}
+.m.un{background:none;border:1px dashed #6c708a;color:#b9bccb}
+.m img{width:100%;border-radius:10px;display:block}.m.pic{padding:4px}
+.ty i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a9adc2;margin:3px 2px;animation:ty 1s infinite}.ty i:nth-child(2){animation-delay:.2s}.ty i:nth-child(3){animation-delay:.4s}@keyframes ty{50%{opacity:.25}}
+.ch{flex:none;padding:10px 14px max(18px,env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);display:grid;gap:8px}
+.ch button{border:1px solid #5a6fb0;border-radius:12px;padding:12px 14px;font-size:16px}
+.ch button:active{background:#2456c8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{aspect-ratio:1;border-radius:8px;overflow:hidden;background:#1b1d29}.grid img{width:100%;height:100%;object-fit:cover;display:block}
+#big{position:absolute;inset:0;background:#000;z-index:8;display:flex;flex-direction:column;justify-content:center}
+#big img{width:100%;max-height:66%;object-fit:contain}#big p{margin:16px 20px 4px;font-size:17px;line-height:1.4}#big small{margin:0 20px;color:#a3a7b9;font-size:14px}
+#big button{position:absolute;top:48px;left:14px;color:var(--blue);padding:10px;font-size:17px}
+.gold{background:#33240b;border:1px solid #b0561d;border-radius:16px;padding:15px}
+.gold u{text-decoration:none;color:#ffcf5a;font-size:13px;font-weight:600}.gold strong{display:block;font-weight:500;font-size:23px;margin:4px 0}.gold small{color:#c0b7a6}.gold div{background:#1f1607;border-radius:8px;padding:9px 10px;margin-top:10px;font-size:14px;color:#ffe08a}
+.sec{color:#9ea2b5;font-size:13px;margin:16px 0 8px}
+.tx{background:var(--card);border-radius:12px;padding:11px 13px;margin-bottom:9px;display:flex;gap:10px;font-size:15px}.tx span{flex:1}.tx small{display:block;color:#8d91a5;font-size:13px;margin-top:2px}.tx b{font-weight:600;white-space:nowrap}.p{color:#4ade80}.q{color:#ff6b6b}
+.note{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;line-height:1.5;white-space:pre-line}.note small{display:block;color:#8d91a5;font-size:13px;margin-bottom:5px}
+#ban{position:absolute;z-index:10;top:46px;left:10px;right:10px;background:#2a2d3f;border-radius:16px;padding:12px 15px;box-shadow:0 10px 30px #000b;animation:dn .35s;font-size:16px}
+#ban small{display:block;color:#a9acbd;font-size:13px}@keyframes dn{from{transform:translateY(-140%)}}
+.buzz{animation:bz .12s 5}@keyframes bz{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#dark{z-index:30;background:#000}#dark p{font-family:Oswald,Impact,sans-serif;font-size:clamp(28px,8vw,46px);margin:0;animation:fd 1s}
+@keyframes fd{from{opacity:0}}
+#end{z-index:30}#end img{width:min(420px,82vw);height:auto}#end .y{font-family:Oswald,Impact,sans-serif;font-size:30px;letter-spacing:.12em;margin:14px 0 26px}
+#end h2{font-size:23px;font-weight:500;margin-bottom:10px}
+#mail{width:min(430px,100%);margin-bottom:26px}.f{display:flex;gap:10px}.f input{flex:1;min-width:0;background:#111;border:1px solid #4a4545;border-radius:5px;padding:12px 13px;font-size:17px}
+.hp{position:absolute;left:-9999px}
+.go{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@container (max-height:790px){.clk{font-size:52px;margin-top:8px}.day{margin-bottom:9px}.nt{padding:7px 13px;margin-bottom:6px;font-size:14px}}
+@container (max-height:640px){.clk{font-size:36px;margin-top:2px}.day{margin-bottom:6px;font-size:14px}.nt{padding:5px 12px;margin-bottom:4px;line-height:1.25}.nt small{margin:0}#pad{padding-top:2px}#msg{margin-bottom:4px}.dots{margin-bottom:7px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="site" href="/">Go to the site</a>
+
+<main id="start" class="full">
+  <p class="tag">This is a game</p>
+  <h1>You found a phone.</h1>
+  <p class="t">A two-minute scene from The Dark Connects: Lost Phone, a psychological thriller. Everyone and everything in it is fictional. Nothing on your own device is opened or read.</p>
+  <button class="btn" id="go">Pick it up</button>
+  <p class="small">Best with sound on</p>
+</main>
+
+<div id="room" hidden><div id="ph">
+  <div class="cam"></div>
+  <div class="st"><span class="now">21:32</span><i></i><span>5G</span><span>84%</span><span class="bat"><b></b></span><span class="site-gap"></span></div>
+  <div class="view" id="v"></div>
+</div></div>
+
+<div id="dark" class="full" hidden aria-live="assertive"></div>
+
+<section id="end" class="full" hidden>
+  <img src="img/logo.png" alt="The Dark Connects: Lost Phone" width="720" height="417">
+  <p class="y">2027</p>
+  <form id="mail" hidden>
+    <h2>Be the first to play the demo</h2>
+    <div class="f"><input type="email" name="email" required autocomplete="email" placeholder="email@example.com" aria-label="Email address"><button class="btn">Notify me</button></div>
+    <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="small" id="ms" aria-live="polite">We only use your address for demo and game news. Every email has an unsubscribe link.</p>
+  </form>
+  <div class="go"><a class="btn" href="/">Explore the game</a><button class="btn o" id="again">Play again</button></div>
+</section>
+<audio id="bell" src="doorbell.mp3" preload="auto"></audio>
+
+<script>
+// Address the mail form posts to. While it is empty the form stays hidden.
+const MAIL_ACTION = '';
+// Shows the mail form without sending anything, so its look can be checked.
+const PREVIEW = false;
+
+const CODE = '0310';
+const $ = s => document.querySelector(s), v = $('#v'), ph = $('#ph');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let min = 21 * 60 + 32, seen = new Set(), hunted = false, tries = 0, run = 0, ac, here = '';
+
+const ICON = {
+  msg: ['#2fae55', 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'],
+  pho: ['#d99a16', 'M3 5h18v14H3zM6 16h12l-4-6-3 4-2-2zM8 8a1.6 1.6 0 1 0 0 3.200A1.600 1.600 0 0 0 8 8z'],
+  wal: ['#a34a16', 'M3 6h15v3h3v10H3zM16 12.500v3h3.500v-3z'],
+  not: ['#5b6078', 'M5 3h14v18H5zM8 7v1.500h8V7zM8 11v1.500h8V11zM8 15v1.500h5V15z']
+};
+const PHOTOS = [
+  ['street.jpg', 'A wet street at night with people under an umbrella', 'Same two people, three nights in a row.', 'Tuesday, 23:41'],
+  ['window.jpg', 'A brick building at night with one window lit red', 'The red window. It is never off.', 'Wednesday, 03:10'],
+  ['box.jpg', 'A black box with a red ribbon on a tiled floor', 'They sent me this. It is not my door.', 'Thursday, 07:15'],
+  ['hall.jpg', 'A dark apartment hallway with a lift at the end', 'Same building again. I have never been there. Whose is it?', 'Thursday, 23:58']
+];
+const CHATS = {
+  u: ['Unknown number', '?', [
+    ['d', 'Wednesday'], ['', 'You were late.', '03:14'], ['me', 'I fell asleep. It will not happen again.'], ['', 'We do not ask twice.'],
+    ['d', 'Thursday'], ['', 'Did you open the box?', '03:10'], ['me', 'I want out.'], ['', 'Nobody has asked you what you want.'],
+    ['d', 'Today'], ['', 'You are not answering.', '20:52'], ['', 'Where is the phone?', '21:09'], ['', 'Who has the phone?', '21:31']]],
+  l: ['Landlord', 'L', [
+    ['d', 'Thursday'], ['', 'Two men were outside your door again. They did not ring. They just stood there.'], ['me', 'If they come back, tell them I moved out.'],
+    ['d', 'Friday'], ['', 'I told them. They said that is fine, they will wait for whoever has your phone.']]],
+  n: ['No recipient', '!', [['d', 'Draft, never sent'], ['un', 'I am getting rid of this phone tonight. Whoever ends up with it, please do not turn it']]]
+};
+
+function sound(kind) {
+  if (!ac) return;
+  const t = ac.currentTime, tone = (f, a, d, g, type) => {
+    const o = ac.createOscillator(), n = ac.createGain();
+    o.type = type || 'sine'; o.frequency.value = f; o.connect(n).connect(ac.destination);
+    n.gain.setValueAtTime(0, t + a); n.gain.linearRampToValueAtTime(g, t + a + .01); n.gain.exponentialRampToValueAtTime(.0001, t + a + d);
+    o.start(t + a); o.stop(t + a + d);
+  };
+  if (kind === 'key') tone(900, 0, .05, .04);
+  if (kind === 'bad') { tone(150, 0, .13, .2, 'triangle'); tone(150, .18, .13, .2, 'triangle'); }
+  if (kind === 'msg') { tone(740, 0, .25, .12); tone(988, .11, .4, .12); }
+  if (kind === 'buzz') { tone(62, 0, .3, .5, 'triangle'); tone(62, .45, .3, .5, 'triangle'); }
+}
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const wait = ms => { const r = run; return new Promise(ok => setTimeout(() => r === run && ok(), ms)); };
+const time = () => String(min / 60 | 0).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+function tick() { document.querySelectorAll('.now').forEach(e => e.textContent = time()); }
+function show(name, id, html) { here = name; v.id = 'v'; v.innerHTML = `<div class="view" id="${id}">${html}</div>`; tick(); }
+const head = t => `<div class="hd"><button data-back>&lsaquo; Back</button><span>${t}</span></div>`;
+
+/* lock screen */
+let typed = '';
+function lock() {
+  typed = '';
+  show('lock', 'lock', `<div class="clk now"></div><p class="day">Saturday</p>
+   <div class="nt"><small><span>Messages</span><span>now</span></small><b>Unknown number</b>Who has the phone?</div>
+   <div class="nt"><small><span>Phone</span><span>today</span></small><b>9 missed calls</b>Unknown number, every night at 03:10</div>
+   <div class="nt"><small><span>Reminder</span><span>yesterday</span></small><b>New passcode</b>The time they call. You will not forget it.</div>
+   <div id="pad"><p id="msg" aria-live="polite">Enter passcode</p><div class="dots"><i></i><i></i><i></i><i></i></div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button class="x" data-k="x">Delete</button></div></div>`);
+}
+function key(k) {
+  if (here !== 'lock' || typed.length > 3 && k !== 'x') return;
+  typed = k === 'x' ? typed.slice(0, -1) : typed + k; sound('key');
+  document.querySelectorAll('.dots i').forEach((e, i) => e.classList.toggle('on', i < typed.length));
+  if (typed.length < 4) return;
+  if (typed === CODE) return void wait(250).then(home);
+  tries++; sound('bad'); buzz([80, 60, 80]); $('.dots').classList.add('shake');
+  $('#msg').textContent = tries > 2 ? 'Hint: what time does the unknown number call?' : tries > 1 ? 'Wrong passcode. Read the notifications.' : 'Wrong passcode';
+  wait(450).then(() => { typed = ''; const d = $('.dots'); if (d) { d.className = 'dots'; d.querySelectorAll('i').forEach(e => e.className = ''); } });
+}
+
+/* home and apps */
+function home() {
+  const app = (k, t, n) => `<button data-app="${k}"><span class="ic" style="background:${ICON[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[k][1]}"/></svg></span>${t}${n && !seen.has(k) ? `<span class="n">${n}</span>` : ''}</button>`;
+  show('home', 'home', `<p class="ask">${seen.size ? (hunted ? '' : 'What else is on it?') : 'Whose phone is this?'}</p><div class="apps">${app('msg', 'Messages', 3)}${app('pho', 'Photos')}${app('wal', 'Wallet')}${app('not', 'Notes', 1)}</div>`);
+  if (['msg', 'pho', 'wal'].every(k => seen.has(k)) && !hunted) hunt();
+}
+function messages() {
+  show('msg', 'msgs', head('Messages') + '<div class="bd">' + [['u', '21:31', 1], ['l', 'Fri', 0], ['n', 'Fri', 0]].map(([k, t, n]) => {
+    const c = CHATS[k], last = c[2][c[2].length - 1][1];
+    return `<button class="row ${n && !seen.has('u') ? 'new' : ''}" data-chat="${k}"><i class="av" style="font-style:normal">${c[1]}</i><span><b>${c[0]}</b><em>${k === 'n' ? 'Draft: ' : ''}${last}</em></span><time>${t}</time></button>`;
+  }).join('') + '</div>');
+}
+const bubble = m => m[0] === 'd' ? `<p class="dt">${m[1]}</p>` : `<div class="m ${m[0]}">${m[1]}</div>`;
+function chat(k) {
+  if (k === 'u') { seen.add('u'); seen.add('msg'); }
+  show('chat', 'chat', head(CHATS[k][0]) + `<div class="bd">${CHATS[k][2].map(bubble).join('')}</div>`);
+  $('.bd').scrollTop = 1e6;
+}
+function photos() {
+  seen.add('pho');
+  show('pho', 'phos', head('Photos') + '<div class="bd"><div class="grid">' + PHOTOS.map((p, i) => `<button data-pic="${i}"><img src="img/${p[0]}" alt="${p[1]}"></button>`).join('') + '</div></div>');
+}
+function picture(i) {
+  const p = PHOTOS[i], d = document.createElement('div'); d.id = 'big';
+  d.innerHTML = `<button data-close>&lsaquo; Photos</button><img src="img/${p[0]}" alt="${p[1]}"><p>${p[2]}</p><small>${p[3]}</small>`;
+  ph.append(d); d.querySelector('button').focus({ preventScroll: true });
+}
+function wallet() {
+  seen.add('wal');
+  const t = (a, b, c, k) => `<div class="tx"><span>${a}<small>${b}</small></span><b class="${k}">${c}</b></div>`;
+  show('wal', 'wall', head('Crypto Wallet') + `<div class="bd"><div class="gold"><u>TOTAL ASSETS</u><strong>BALANCE: 542.85 BTC</strong><small>Share 314 / 767</small><div>Wallet Locked: 12-Word Recovery Phrase Required</div></div><p class="sec">RECENT TRANSACTIONS</p>
+  ${t('Outgoing Transfer - Drone-114 / Encrypted Net', 'Today - 17:43', '-4b', 'q')}${t('Incoming Transfer (Encrypted Net)', '2 Days Ago - 23:19', '+5b', 'p')}${t('VIP Stream Share (Node-09)', '4 Days Ago - 03:12', '+38.40 BTC', 'p')}${t('Outgoing Transfer - Cold Wallet #41', '5 Days Ago - 19:48', '-14.20 BTC', 'q')}</div>`);
+}
+function notes() {
+  seen.add('not');
+  show('not', 'nots', head('Notes') + `<div class="bd"><div class="note"><small>Friday, 22:20</small>If you are not me and you are reading this:
+
+Do not call them back.
+Do not answer the door.
+Do not let them know you have looked.</div></div>`);
+}
+const APPS = { msg: messages, pho: photos, wal: wallet, not: notes };
+
+/* they find you */
+async function hunt() {
+  hunted = true;
+  await wait(1600);
+  min++; tick(); sound('msg'); sound('buzz'); buzz([200, 150, 200]); ph.classList.add('buzz'); wait(700).then(() => ph.classList.remove('buzz'));
+  const b = document.createElement('button'); b.id = 'ban';
+  b.innerHTML = '<small>Messages, now</small><b>Unknown number</b><br>You have my phone.'; ph.append(b);
+  b.onclick = () => { b.remove(); live(); };
+}
+async function live() {
+  $('#big') && $('#big').remove();
+  show('live', 'live', `<div class="hd"><span>Unknown number</span></div><div class="bd" aria-live="polite"><p class="dt">Now</p></div>`);
+  const bd = $('.bd'), add = h => { bd.insertAdjacentHTML('beforeend', h); bd.scrollTo({ top: 1e6, behavior: still ? 'auto' : 'smooth' }); };
+  const say = async (t, ms) => {
+    await wait(500); add('<div class="m ty"><i></i><i></i><i></i></div>'); await wait(ms || 1300);
+    bd.querySelector('.ty').remove(); add(`<div class="m">${t}</div>`); sound('msg'); buzz(60);
+  };
+  const pick = opts => new Promise(ok => {
+    const r = run, c = document.createElement('div'); c.className = 'ch';
+    c.innerHTML = opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('');
+    c.onclick = e => { const i = e.target.dataset.o; if (i === undefined || r !== run) return; c.remove(); if (!/^(Say|Turn)/.test(opts[i])) add(`<div class="m me">${opts[i]}</div>`); ok(+i); };
+    $('#live').append(c); bd.scrollTop = 1e6;
+  });
+  await say('You have my phone.', 500);
+  const a = await pick(['Who is this?', 'I bought it. It is mine now.', 'Say nothing']);
+  await say(['The one who is asking politely.', 'You bought the phone. Not what is on it.', 'Silence is fine. I can see you are reading this.'][a]);
+  await say('You looked at the photos. You looked at the wallet.', 1700);
+  const b = await pick(['I did not see anything.', 'Come and get it.', 'Say nothing']);
+  await say(['That is what the last one said.', 'I was hoping you would say that.', 'The last one went quiet too.'][b]);
+  await wait(700); add('<div class="m pic"><img src="img/stairs.jpg" alt="A staircase between two apartment doors"></div>'); sound('msg'); buzz(60);
+  await say('Nice building.', 1100);
+  await say('Which door is yours?', 1500);
+  const c = await pick(['Do not come here.', 'Turn the phone off']);
+  await say(c ? 'It does not turn off.' : 'I am already here.', 1200);
+  await wait(1500);
+  bell();
+}
+async function bell() {
+  const d = $('#dark'); d.innerHTML = ''; d.hidden = false; $('#room').hidden = true;
+  await wait(900);
+  const s = $('#bell'); s.currentTime = 0; s.play().catch(() => {}); buzz([400, 200, 400]);
+  await wait(1700); d.innerHTML = '<p>Someone is at the door.</p>';
+  await wait(3300); d.hidden = true; $('#end').hidden = false; $('#end').scrollTop = 0;
+}
+
+/* input */
+ph.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.k) key(d.k); else if (d.app) APPS[d.app](); else if (d.chat) chat(d.chat); else if (d.pic) picture(d.pic);
+  else if ('close' in d) $('#big').remove(); else if ('back' in d) here === 'chat' ? messages() : home();
+});
+addEventListener('keydown', e => {
+  if (here === 'lock' && /^\d$/.test(e.key)) key(e.key); else if (here === 'lock' && e.key === 'Backspace') key('x');
+  else if (e.key === 'Escape') ($('#big [data-close]') || $('[data-back]'))?.click();
+});
+$('#go').onclick = () => {
+  try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch (e) {}
+  // Playing it muted inside the tap lets phones play it later.
+  const s = $('#bell'); s.muted = true; s.play().then(() => { s.pause(); s.currentTime = 0; s.muted = false; }).catch(() => { s.muted = false; });
+  $('#start').hidden = true; $('#room').hidden = false; sound('buzz'); buzz(200); lock();
+};
+$('#again').onclick = () => { run++; seen = new Set(); hunted = false; tries = 0; min = 21 * 60 + 32; $('#end').hidden = true; $('#ban')?.remove(); $('#room').hidden = false; lock(); };
+
+/* mail form */
+const form = $('#mail'); form.hidden = !(MAIL_ACTION || PREVIEW);
+form.onsubmit = async e => {
+  e.preventDefault(); const m = $('#ms');
+  if (!MAIL_ACTION) { m.textContent = 'Preview: the mail list is not connected yet.'; return; }
+  if (form.web.value) return;
+  try {
+    const r = await fetch(MAIL_ACTION, { method: 'POST', body: new URLSearchParams({ email: form.email.value }), headers: { Accept: 'application/json' } });
+    if (!r.ok) throw 0; form.querySelector('.f').hidden = true; m.textContent = 'Done. You will hear from us when the demo is ready.';
+  } catch (x) { m.textContent = 'That did not go through. Please try again.'; }
+};
+</script>
+</body>
+</html>
