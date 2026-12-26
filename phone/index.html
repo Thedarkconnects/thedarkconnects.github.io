@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:balance}
-.site{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));right:12px;padding:7px 12px;border:1px solid #4a4545;border-radius:6px;background:#070707d9;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.2}
+.top{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px}.top>*{padding:7px 9px;border:1px solid #4a4545;border-radius:6px;background:#070707d9;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.2;white-space:nowrap}#lang b{color:#ff6b63}
 .full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 28px;overflow:auto;z-index:20;background:var(--bg)}
 .full>*{flex:none}
 .tag{border:1px solid var(--red);color:#ff8d88;padding:5px 12px;border-radius:4px;font-weight:600;margin:0 0 22px}
@@ -36,7 +36,7 @@ h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:ba
  .st{padding-top:14px!important}.cam{display:block!important}.st .site-gap{display:none}}
 .cam{display:none;position:absolute;top:13px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#000;z-index:9}
 .st{flex:none;display:flex;gap:10px;align-items:center;padding:max(16px,env(safe-area-inset-top)) 24px 8px;font-size:15px;font-weight:600;z-index:3;min-height:40px}
-.st .site-gap{width:118px}.st i{flex:1}
+.st .site-gap{width:164px}.st i{flex:1}
 .bat{width:25px;height:12px;border:1px solid #ddd;border-radius:3px;padding:1px}.bat b{display:block;height:100%;width:84%;background:#4ade80;border-radius:1px}
 .view{flex:1;min-height:0;display:flex;flex-direction:column}
 .hd{flex:none;display:flex;align-items:center;gap:16px;padding:8px 18px 13px;background:var(--bar);border-bottom:1px solid var(--line);font-weight:600;font-size:18px;min-height:52px}
@@ -103,14 +103,14 @@ h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:ba
 </style>
 </head>
 <body>
-<a class="site" href="/">Go to the site</a>
+<div class="top"><button id="lang" aria-label="Language / Dil"></button><a href="/" data-t="site"></a></div>
 
 <main id="start" class="full">
-  <p class="tag">This is a game</p>
-  <h1>You found a phone.</h1>
-  <p class="t">A two-minute scene from The Dark Connects: Lost Phone, a psychological thriller. Everyone and everything in it is fictional. Nothing on your own device is opened or read.</p>
-  <button class="btn" id="go">Pick it up</button>
-  <p class="small">Best with sound on</p>
+  <p class="tag" data-t="tag"></p>
+  <h1 data-t="h1"></h1>
+  <p class="t" data-t="intro"></p>
+  <button class="btn" id="go" data-t="go"></button>
+  <p class="small" data-t="snd"></p>
 </main>
 
 <div id="room" hidden><div id="ph">
@@ -125,12 +125,12 @@ h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;margin:0;text-wrap:ba
   <img src="img/logo.png" alt="The Dark Connects: Lost Phone" width="720" height="417">
   <p class="y">2027</p>
   <form id="mail" hidden>
-    <h2>Be the first to play the demo</h2>
-    <div class="f"><input type="email" name="email" required autocomplete="email" placeholder="email@example.com" aria-label="Email address"><button class="btn">Notify me</button></div>
+    <h2 data-t="mh"></h2>
+    <div class="f"><input type="email" name="email" required autocomplete="email" placeholder="email@example.com" aria-label="Email address"><button class="btn" data-t="mb"></button></div>
     <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="small" id="ms" aria-live="polite">We only use your address for demo and game news. Every email has an unsubscribe link.</p>
+    <p class="small" id="ms" aria-live="polite" data-t="mp"></p>
   </form>
-  <div class="go"><a class="btn" href="/">Explore the game</a><button class="btn o" id="again">Play again</button></div>
+  <div class="go"><a class="btn" href="/" data-t="ex"></a><button class="btn o" id="again" data-t="ag"></button></div>
 </section>
 <audio id="bell" src="doorbell.mp3" preload="auto"></audio>
 
@@ -151,22 +151,91 @@ const ICON = {
   wal: ['#a34a16', 'M3 6h15v3h3v10H3zM16 12.500v3h3.500v-3z'],
   not: ['#5b6078', 'M5 3h14v18H5zM8 7v1.500h8V7zM8 11v1.500h8V11zM8 15v1.500h5V15z']
 };
-const PHOTOS = [
-  ['street.jpg', 'A wet street at night with people under an umbrella', 'Same two people, three nights in a row.', 'Tuesday, 23:41'],
-  ['window.jpg', 'A brick building at night with one window lit red', 'The red window. It is never off.', 'Wednesday, 03:10'],
-  ['box.jpg', 'A black box with a red ribbon on a tiled floor', 'They sent me this. It is not my door.', 'Thursday, 07:15'],
-  ['hall.jpg', 'A dark apartment hallway with a lift at the end', 'Same building again. I have never been there. Whose is it?', 'Thursday, 23:58']
-];
-const CHATS = {
-  u: ['Unknown number', '?', [
-    ['d', 'Wednesday'], ['', 'You were late.', '03:14'], ['me', 'I fell asleep. It will not happen again.'], ['', 'We do not ask twice.'],
-    ['d', 'Thursday'], ['', 'Did you open the box?', '03:10'], ['me', 'I want out.'], ['', 'Nobody has asked you what you want.'],
-    ['d', 'Today'], ['', 'You are not answering.', '20:52'], ['', 'Where is the phone?', '21:09'], ['', 'Who has the phone?', '21:31']]],
-  l: ['Landlord', 'L', [
-    ['d', 'Thursday'], ['', 'Two men were outside your door again. They did not ring. They just stood there.'], ['me', 'If they come back, tell them I moved out.'],
-    ['d', 'Friday'], ['', 'I told them. They said that is fine, they will wait for whoever has your phone.']]],
-  n: ['No recipient', '!', [['d', 'Draft, never sent'], ['un', 'I am getting rid of this phone tonight. Whoever ends up with it, please do not turn it']]]
+const EN = {
+  site: 'Go to the site', tag: 'This is a game', h1: 'You found a phone.', go: 'Pick it up', snd: 'Best with sound on',
+  intro: 'A two-minute scene from The Dark Connects: Lost Phone, a psychological thriller. Everyone and everything in it is fictional. Nothing on your own device is opened or read.',
+  mh: 'Be the first to play the demo', mb: 'Notify me', mp: 'We only use your address for demo and game news. Every email has an unsubscribe link.',
+  mOff: 'Preview: the mail list is not connected yet.', mOk: 'Done. You will hear from us when the demo is ready.', mBad: 'That did not go through. Please try again.', mail: 'Email address',
+  ex: 'Explore the game', ag: 'Play again',
+  sat: 'Saturday', msgs: 'Messages', phone: 'Phone', rem: 'Reminder', now: 'now', today: 'today', yest: 'yesterday', Now: 'Now',
+  un: 'Unknown number', who: 'Who has the phone?', calls: '9 missed calls', every: 'Unknown number, every night at 03:10', newp: 'New passcode', newt: 'The time they call. You will not forget it.',
+  enter: 'Enter passcode', del: 'Delete', bad: ['Wrong passcode', 'Wrong passcode. Read the notifications.', 'Hint: what time does the unknown number call?'],
+  q1: 'Whose phone is this?', q2: 'What else is on it?', pho: 'Photos', wal: 'Wallet', not: 'Notes', back: 'Back', fri: 'Fri', draft: 'Draft: ',
+  photos: [
+    ['A wet street at night with people under an umbrella', 'Same two people, three nights in a row.', 'Tuesday, 23:41'],
+    ['A brick building at night with one window lit red', 'The red window. It is never off.', 'Wednesday, 03:10'],
+    ['A black box with a red ribbon on a tiled floor', 'They sent me this. It is not my door.', 'Thursday, 07:15'],
+    ['A dark apartment hallway with a lift at the end', 'Same building again. I have never been there. Whose is it?', 'Thursday, 23:58']],
+  chats: {
+    u: ['Unknown number', '?', [
+      ['d', 'Wednesday'], ['', 'You were late.'], ['me', 'I fell asleep. It will not happen again.'], ['', 'We do not ask twice.'],
+      ['d', 'Thursday'], ['', 'Did you open the box?'], ['me', 'I want out.'], ['', 'Nobody has asked you what you want.'],
+      ['d', 'Today'], ['', 'You are not answering.'], ['', 'Where is the phone?'], ['', 'Who has the phone?']]],
+    l: ['Landlord', 'L', [
+      ['d', 'Thursday'], ['', 'Two men were outside your door again. They did not ring. They just stood there.'], ['me', 'If they come back, tell them I moved out.'],
+      ['d', 'Friday'], ['', 'I told them. They said that is fine, they will wait for whoever has your phone.']]],
+    n: ['No recipient', '!', [['d', 'Draft, never sent'], ['un', 'I am getting rid of this phone tonight. Whoever ends up with it, please do not turn it']]]
+  },
+  cw: 'Crypto Wallet', ta: 'TOTAL ASSETS', bal: 'BALANCE', share: 'Share', lockd: 'Wallet Locked: 12-Word Recovery Phrase Required', rt: 'RECENT TRANSACTIONS',
+  tx: [['Outgoing Transfer - Drone-114 / Encrypted Net', 'Today - 17:43'], ['Incoming Transfer (Encrypted Net)', '2 Days Ago - 23:19'], ['VIP Stream Share (Node-09)', '4 Days Ago - 03:12'], ['Outgoing Transfer - Cold Wallet #41', '5 Days Ago - 19:48']],
+  noteD: 'Friday, 22:20', note: 'If you are not me and you are reading this:\n\nDo not call them back.\nDo not answer the door.\nDo not let them know you have looked.',
+  ban: 'Messages, now', have: 'You have my phone.',
+  a: ['Who is this?', 'I bought it. It is mine now.', 'Say nothing'], ar: ['The one who is asking politely.', 'You bought the phone. Not what is on it.', 'Silence is fine. I can see you are reading this.'],
+  looked: 'You looked at the photos. You looked at the wallet.',
+  b: ['I did not see anything.', 'Come and get it.', 'Say nothing'], br: ['That is what the last one said.', 'I was hoping you would say that.', 'The last one went quiet too.'],
+  stairs: 'A staircase between two apartment doors', nice: 'Nice building.', which: 'Which door is yours?',
+  c: ['Do not come here.', 'Turn the phone off'], cr: ['I am already here.', 'It does not turn off.'], door: 'Someone is at the door.'
 };
+const TR = {
+  site: 'Siteye git', tag: 'Bu bir oyundur', h1: 'Bir telefon buldun.', go: 'Eline al', snd: 'Sesi açık dinle',
+  intro: 'The Dark Connects: Lost Phone adlı psikolojik gerilim oyunundan iki dakikalık bir sahne. İçindeki herkes ve her şey kurgudur. Kendi cihazındaki hiçbir şey açılmaz ya da okunmaz.',
+  mh: 'Demoyu ilk oynayan sen ol', mb: 'Haber ver', mp: 'Adresini yalnız demo ve oyun haberleri için kullanırız. Her mailde listeden çıkma bağlantısı var.',
+  mOff: 'Önizleme: mail listesi henüz bağlı değil.', mOk: 'Tamam. Demo hazır olunca sana yazacağız.', mBad: 'Gönderilemedi. Lütfen yeniden dene.', mail: 'Mail adresi',
+  ex: 'Oyunu keşfet', ag: 'Tekrar oyna',
+  sat: 'Cumartesi', msgs: 'Mesajlar', phone: 'Telefon', rem: 'Hatırlatma', now: 'şimdi', today: 'bugün', yest: 'dün', Now: 'Şimdi',
+  un: 'Bilinmeyen numara', who: 'Telefon kimde?', calls: '9 cevapsız arama', every: "Bilinmeyen numara, her gece 03:10'da", newp: 'Yeni şifre', newt: 'Aradıkları saat. Unutmazsın.',
+  enter: 'Şifreyi gir', del: 'Sil', bad: ['Yanlış şifre', 'Yanlış şifre. Bildirimleri oku.', 'İpucu: Bilinmeyen numara saat kaçta arıyor?'],
+  q1: 'Bu telefon kimin?', q2: 'Başka ne var içinde?', pho: 'Fotoğraflar', wal: 'Cüzdan', not: 'Notlar', back: 'Geri', fri: 'Cum', draft: 'Taslak: ',
+  photos: [
+    ['Gece ıslak bir sokak, şemsiye altında insanlar', 'Aynı iki kişi, üç gecedir.', 'Salı, 23:41'],
+    ['Gece tuğla bir bina, bir penceresi kırmızı', 'Kırmızı pencere. Hiç sönmüyor.', 'Çarşamba, 03:10'],
+    ['Karo zeminde kırmızı kurdeleli siyah bir kutu', 'Bunu bana gönderdiler. Benim kapım değil.', 'Perşembe, 07:15'],
+    ['Ucunda asansör olan karanlık bir koridor', 'Yine aynı bina. Oraya hiç gitmedim. Kimin binası?', 'Perşembe, 23:58']],
+  chats: {
+    u: ['Bilinmeyen numara', '?', [
+      ['d', 'Çarşamba'], ['', 'Geç kaldın.'], ['me', 'Uyuyakalmışım. Bir daha olmaz.'], ['', 'Biz iki kere sormayız.'],
+      ['d', 'Perşembe'], ['', 'Kutuyu açtın mı?'], ['me', 'Çıkmak istiyorum.'], ['', 'Kimse sana ne istediğini sormadı.'],
+      ['d', 'Bugün'], ['', 'Cevap vermiyorsun.'], ['', 'Telefon nerede?'], ['', 'Telefon kimde?']]],
+    l: ['Ev sahibi', 'E', [
+      ['d', 'Perşembe'], ['', 'Yine kapının önünde iki adam vardı. Zili çalmadılar. Öylece durdular.'], ['me', 'Bir daha gelirlerse taşındığımı söyle.'],
+      ['d', 'Cuma'], ['', 'Söyledim. "Sorun değil, telefonu kim aldıysa onu bekleriz" dediler.']]],
+    n: ['Alıcı yok', '!', [['d', 'Taslak, gönderilmedi'], ['un', 'Bu gece bu telefondan kurtuluyorum. Kimin eline geçerse lütfen sakın aç']]]
+  },
+  cw: 'Kripto Cüzdan', ta: 'TOPLAM VARLIK', bal: 'BAKİYE', share: 'Pay', lockd: 'Cüzdan Kilitli: 12 Kelimelik Kurtarma İfadesi Gerekli', rt: 'SON İŞLEMLER',
+  tx: [['Giden Transfer - Drone-114 / Şifreli Ağ', 'Bugün - 17:43'], ['Gelen Transfer (Şifreli Ağ)', '2 Gün Önce - 23:19'], ['VIP Yayın Payı (Node-09)', '4 Gün Önce - 03:12'], ['Giden Transfer - Soğuk Cüzdan #41', '5 Gün Önce - 19:48']],
+  noteD: 'Cuma, 22:20', note: 'Ben değilsen ve bunu okuyorsan:\n\nOnları geri arama.\nKapıyı açma.\nBaktığını bilmelerine izin verme.',
+  ban: 'Mesajlar, şimdi', have: 'Telefonum sende.',
+  a: ['Kimsin?', 'Satın aldım. Artık benim.', 'Hiçbir şey yazma'], ar: ['Kibarca soran kişi.', 'Telefonu satın aldın. İçindekini değil.', 'Susman sorun değil. Bunu okuduğunu görüyorum.'],
+  looked: 'Fotoğraflara baktın. Cüzdana baktın.',
+  b: ['Hiçbir şey görmedim.', 'Gel de al.', 'Hiçbir şey yazma'], br: ['Bir önceki de öyle demişti.', 'Bunu demeni umuyordum.', 'Bir önceki de susmuştu.'],
+  stairs: 'İki daire kapısının arasında bir merdiven', nice: 'Güzel bina.', which: 'Hangi kapı senin?',
+  c: ['Buraya gelme.', 'Telefonu kapat'], cr: ['Çoktan geldim.', 'O kapanmaz.'], door: 'Kapıda biri var.'
+};
+const PICS = ['street.jpg', 'window.jpg', 'box.jpg', 'hall.jpg'];
+
+/* language: the choice made on the main site wins, then the browser's language */
+let T, redraw = null, saved;
+const banner = () => `<small>${T.ban}</small><b>${T.un}</b><br>${T.have}`;
+function setLang(l) {
+  document.documentElement.lang = l; T = l === 'tr' ? TR : EN;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
+  $('#mail input').setAttribute('aria-label', T.mail);
+  $('#lang').innerHTML = l === 'tr' ? 'EN / <b>TR</b>' : '<b>EN</b> / TR';
+  document.title = T.h1.replace('.', '') + ' | The Dark Connects: Lost Phone';
+  $('#big')?.remove(); if (redraw) redraw();
+  const b = $('#ban'); if (b) b.innerHTML = banner();
+}
+try { saved = localStorage.getItem('tdc-lang-choice'); } catch (e) {}
 
 function sound(kind) {
   if (!ac) return;
@@ -185,19 +254,17 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e)
 const wait = ms => { const r = run; return new Promise(ok => setTimeout(() => r === run && ok(), ms)); };
 const time = () => String(min / 60 | 0).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
 function tick() { document.querySelectorAll('.now').forEach(e => e.textContent = time()); }
-function show(name, id, html) { here = name; v.id = 'v'; v.innerHTML = `<div class="view" id="${id}">${html}</div>`; tick(); }
-const head = t => `<div class="hd"><button data-back>&lsaquo; Back</button><span>${t}</span></div>`;
+function show(name, id, html, again) { here = name; redraw = again; $('#lang').hidden = !again; v.id = 'v'; v.innerHTML = `<div class="view" id="${id}">${html}</div>`; tick(); }
+const head = t => `<div class="hd"><button data-back>&lsaquo; ${T.back}</button><span>${t}</span></div>`;
 
 /* lock screen */
 let typed = '';
 function lock() {
   typed = '';
-  show('lock', 'lock', `<div class="clk now"></div><p class="day">Saturday</p>
-   <div class="nt"><small><span>Messages</span><span>now</span></small><b>Unknown number</b>Who has the phone?</div>
-   <div class="nt"><small><span>Phone</span><span>today</span></small><b>9 missed calls</b>Unknown number, every night at 03:10</div>
-   <div class="nt"><small><span>Reminder</span><span>yesterday</span></small><b>New passcode</b>The time they call. You will not forget it.</div>
-   <div id="pad"><p id="msg" aria-live="polite">Enter passcode</p><div class="dots"><i></i><i></i><i></i><i></i></div>
-   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button class="x" data-k="x">Delete</button></div></div>`);
+  const nt = (a, b, c, d) => `<div class="nt"><small><span>${a}</span><span>${b}</span></small><b>${c}</b>${d}</div>`;
+  show('lock', 'lock', `<div class="clk now"></div><p class="day">${T.sat}</p>${nt(T.msgs, T.now, T.un, T.who)}${nt(T.phone, T.today, T.calls, T.every)}${nt(T.rem, T.yest, T.newp, T.newt)}
+   <div id="pad"><p id="msg" aria-live="polite">${T.enter}</p><div class="dots"><i></i><i></i><i></i><i></i></div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button class="x" data-k="x">${T.del}</button></div></div>`, lock);
 }
 function key(k) {
   if (here !== 'lock' || typed.length > 3 && k !== 'x') return;
@@ -206,50 +273,45 @@ function key(k) {
   if (typed.length < 4) return;
   if (typed === CODE) return void wait(250).then(home);
   tries++; sound('bad'); buzz([80, 60, 80]); $('.dots').classList.add('shake');
-  $('#msg').textContent = tries > 2 ? 'Hint: what time does the unknown number call?' : tries > 1 ? 'Wrong passcode. Read the notifications.' : 'Wrong passcode';
+  $('#msg').textContent = T.bad[Math.min(tries, 3) - 1];
   wait(450).then(() => { typed = ''; const d = $('.dots'); if (d) { d.className = 'dots'; d.querySelectorAll('i').forEach(e => e.className = ''); } });
 }
 
 /* home and apps */
 function home() {
   const app = (k, t, n) => `<button data-app="${k}"><span class="ic" style="background:${ICON[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICON[k][1]}"/></svg></span>${t}${n && !seen.has(k) ? `<span class="n">${n}</span>` : ''}</button>`;
-  show('home', 'home', `<p class="ask">${seen.size ? (hunted ? '' : 'What else is on it?') : 'Whose phone is this?'}</p><div class="apps">${app('msg', 'Messages', 3)}${app('pho', 'Photos')}${app('wal', 'Wallet')}${app('not', 'Notes', 1)}</div>`);
+  show('home', 'home', `<p class="ask">${seen.size ? (hunted ? '' : T.q2) : T.q1}</p><div class="apps">${app('msg', T.msgs, 3)}${app('pho', T.pho)}${app('wal', T.wal)}${app('not', T.not, 1)}</div>`, home);
   if (['msg', 'pho', 'wal'].every(k => seen.has(k)) && !hunted) hunt();
 }
 function messages() {
-  show('msg', 'msgs', head('Messages') + '<div class="bd">' + [['u', '21:31', 1], ['l', 'Fri', 0], ['n', 'Fri', 0]].map(([k, t, n]) => {
-    const c = CHATS[k], last = c[2][c[2].length - 1][1];
-    return `<button class="row ${n && !seen.has('u') ? 'new' : ''}" data-chat="${k}"><i class="av" style="font-style:normal">${c[1]}</i><span><b>${c[0]}</b><em>${k === 'n' ? 'Draft: ' : ''}${last}</em></span><time>${t}</time></button>`;
-  }).join('') + '</div>');
+  show('msg', 'msgs', head(T.msgs) + '<div class="bd">' + [['u', '21:31', 1], ['l', T.fri, 0], ['n', T.fri, 0]].map(([k, t, n]) => {
+    const c = T.chats[k], last = c[2][c[2].length - 1][1];
+    return `<button class="row ${n && !seen.has('u') ? 'new' : ''}" data-chat="${k}"><i class="av" style="font-style:normal">${c[1]}</i><span><b>${c[0]}</b><em>${k === 'n' ? T.draft : ''}${last}</em></span><time>${t}</time></button>`;
+  }).join('') + '</div>', messages);
 }
 const bubble = m => m[0] === 'd' ? `<p class="dt">${m[1]}</p>` : `<div class="m ${m[0]}">${m[1]}</div>`;
 function chat(k) {
   if (k === 'u') { seen.add('u'); seen.add('msg'); }
-  show('chat', 'chat', head(CHATS[k][0]) + `<div class="bd">${CHATS[k][2].map(bubble).join('')}</div>`);
+  show('chat', 'chat', head(T.chats[k][0]) + `<div class="bd">${T.chats[k][2].map(bubble).join('')}</div>`, () => chat(k));
   $('.bd').scrollTop = 1e6;
 }
 function photos() {
   seen.add('pho');
-  show('pho', 'phos', head('Photos') + '<div class="bd"><div class="grid">' + PHOTOS.map((p, i) => `<button data-pic="${i}"><img src="img/${p[0]}" alt="${p[1]}"></button>`).join('') + '</div></div>');
+  show('pho', 'phos', head(T.pho) + '<div class="bd"><div class="grid">' + PICS.map((p, i) => `<button data-pic="${i}"><img src="img/${p}" alt="${T.photos[i][0]}"></button>`).join('') + '</div></div>', photos);
 }
 function picture(i) {
-  const p = PHOTOS[i], d = document.createElement('div'); d.id = 'big';
-  d.innerHTML = `<button data-close>&lsaquo; Photos</button><img src="img/${p[0]}" alt="${p[1]}"><p>${p[2]}</p><small>${p[3]}</small>`;
+  const p = T.photos[i], d = document.createElement('div'); d.id = 'big';
+  d.innerHTML = `<button data-close>&lsaquo; ${T.pho}</button><img src="img/${PICS[i]}" alt="${p[0]}"><p>${p[1]}</p><small>${p[2]}</small>`;
   ph.append(d); d.querySelector('button').focus({ preventScroll: true });
 }
 function wallet() {
   seen.add('wal');
-  const t = (a, b, c, k) => `<div class="tx"><span>${a}<small>${b}</small></span><b class="${k}">${c}</b></div>`;
-  show('wal', 'wall', head('Crypto Wallet') + `<div class="bd"><div class="gold"><u>TOTAL ASSETS</u><strong>BALANCE: 542.85 BTC</strong><small>Share 314 / 767</small><div>Wallet Locked: 12-Word Recovery Phrase Required</div></div><p class="sec">RECENT TRANSACTIONS</p>
-  ${t('Outgoing Transfer - Drone-114 / Encrypted Net', 'Today - 17:43', '-4b', 'q')}${t('Incoming Transfer (Encrypted Net)', '2 Days Ago - 23:19', '+5b', 'p')}${t('VIP Stream Share (Node-09)', '4 Days Ago - 03:12', '+38.40 BTC', 'p')}${t('Outgoing Transfer - Cold Wallet #41', '5 Days Ago - 19:48', '-14.20 BTC', 'q')}</div>`);
+  const amount = [['-4b', 'q'], ['+5b', 'p'], ['+38.40 BTC', 'p'], ['-14.20 BTC', 'q']];
+  show('wal', 'wall', head(T.cw) + `<div class="bd"><div class="gold"><u>${T.ta}</u><strong>${T.bal}: 542.85 BTC</strong><small>${T.share} 314 / 767</small><div>${T.lockd}</div></div><p class="sec">${T.rt}</p>${T.tx.map((x, i) => `<div class="tx"><span>${x[0]}<small>${x[1]}</small></span><b class="${amount[i][1]}">${amount[i][0]}</b></div>`).join('')}</div>`, wallet);
 }
 function notes() {
   seen.add('not');
-  show('not', 'nots', head('Notes') + `<div class="bd"><div class="note"><small>Friday, 22:20</small>If you are not me and you are reading this:
-
-Do not call them back.
-Do not answer the door.
-Do not let them know you have looked.</div></div>`);
+  show('not', 'nots', head(T.not) + `<div class="bd"><div class="note"><small>${T.noteD}</small>${T.note}</div></div>`, notes);
 }
 const APPS = { msg: messages, pho: photos, wal: wallet, not: notes };
 
@@ -259,34 +321,31 @@ async function hunt() {
   await wait(1600);
   min++; tick(); sound('msg'); sound('buzz'); buzz([200, 150, 200]); ph.classList.add('buzz'); wait(700).then(() => ph.classList.remove('buzz'));
   const b = document.createElement('button'); b.id = 'ban';
-  b.innerHTML = '<small>Messages, now</small><b>Unknown number</b><br>You have my phone.'; ph.append(b);
+  b.innerHTML = banner(); ph.append(b);
   b.onclick = () => { b.remove(); live(); };
 }
 async function live() {
   $('#big') && $('#big').remove();
-  show('live', 'live', `<div class="hd"><span>Unknown number</span></div><div class="bd" aria-live="polite"><p class="dt">Now</p></div>`);
+  show('live', 'live', `<div class="hd"><span>${T.un}</span></div><div class="bd" aria-live="polite"><p class="dt">${T.Now}</p></div>`);
   const bd = $('.bd'), add = h => { bd.insertAdjacentHTML('beforeend', h); bd.scrollTo({ top: 1e6, behavior: still ? 'auto' : 'smooth' }); };
   const say = async (t, ms) => {
     await wait(500); add('<div class="m ty"><i></i><i></i><i></i></div>'); await wait(ms || 1300);
     bd.querySelector('.ty').remove(); add(`<div class="m">${t}</div>`); sound('msg'); buzz(60);
   };
-  const pick = opts => new Promise(ok => {
+  const pick = (opts, silent) => new Promise(ok => {
     const r = run, c = document.createElement('div'); c.className = 'ch';
     c.innerHTML = opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('');
-    c.onclick = e => { const i = e.target.dataset.o; if (i === undefined || r !== run) return; c.remove(); if (!/^(Say|Turn)/.test(opts[i])) add(`<div class="m me">${opts[i]}</div>`); ok(+i); };
+    c.onclick = e => { const i = e.target.dataset.o; if (i === undefined || r !== run) return; c.remove(); if (+i !== silent) add(`<div class="m me">${opts[i]}</div>`); ok(+i); };
     $('#live').append(c); bd.scrollTop = 1e6;
   });
-  await say('You have my phone.', 500);
-  const a = await pick(['Who is this?', 'I bought it. It is mine now.', 'Say nothing']);
-  await say(['The one who is asking politely.', 'You bought the phone. Not what is on it.', 'Silence is fine. I can see you are reading this.'][a]);
-  await say('You looked at the photos. You looked at the wallet.', 1700);
-  const b = await pick(['I did not see anything.', 'Come and get it.', 'Say nothing']);
-  await say(['That is what the last one said.', 'I was hoping you would say that.', 'The last one went quiet too.'][b]);
-  await wait(700); add('<div class="m pic"><img src="img/stairs.jpg" alt="A staircase between two apartment doors"></div>'); sound('msg'); buzz(60);
-  await say('Nice building.', 1100);
-  await say('Which door is yours?', 1500);
-  const c = await pick(['Do not come here.', 'Turn the phone off']);
-  await say(c ? 'It does not turn off.' : 'I am already here.', 1200);
+  await say(T.have, 500);
+  await say(T.ar[await pick(T.a, 2)]);
+  await say(T.looked, 1700);
+  await say(T.br[await pick(T.b, 2)]);
+  await wait(700); add(`<div class="m pic"><img src="img/stairs.jpg" alt="${T.stairs}"></div>`); sound('msg'); buzz(60);
+  await say(T.nice, 1100);
+  await say(T.which, 1500);
+  await say(T.cr[await pick(T.c, 1)], 1200);
   await wait(1500);
   bell();
 }
@@ -294,8 +353,8 @@ async function bell() {
   const d = $('#dark'); d.innerHTML = ''; d.hidden = false; $('#room').hidden = true;
   await wait(900);
   const s = $('#bell'); s.currentTime = 0; s.play().catch(() => {}); buzz([400, 200, 400]);
-  await wait(1700); d.innerHTML = '<p>Someone is at the door.</p>';
-  await wait(3300); d.hidden = true; $('#end').hidden = false; $('#end').scrollTop = 0;
+  await wait(1700); d.innerHTML = `<p>${T.door}</p>`;
+  await wait(3300); d.hidden = true; $('#end').hidden = false; $('#end').scrollTop = 0; redraw = null; $('#lang').hidden = false;
 }
 
 /* input */
@@ -316,16 +375,19 @@ $('#go').onclick = () => {
 };
 $('#again').onclick = () => { run++; seen = new Set(); hunted = false; tries = 0; min = 21 * 60 + 32; $('#end').hidden = true; $('#ban')?.remove(); $('#room').hidden = false; lock(); };
 
+$('#lang').onclick = () => { const l = T === TR ? 'en' : 'tr'; try { localStorage.setItem('tdc-lang-choice', l); } catch (e) {} setLang(l); };
+setLang(saved || (/^tr/i.test(navigator.language) ? 'tr' : 'en'));
+
 /* mail form */
 const form = $('#mail'); form.hidden = !(MAIL_ACTION || PREVIEW);
 form.onsubmit = async e => {
   e.preventDefault(); const m = $('#ms');
-  if (!MAIL_ACTION) { m.textContent = 'Preview: the mail list is not connected yet.'; return; }
+  if (!MAIL_ACTION) { m.textContent = T.mOff; return; }
   if (form.web.value) return;
   try {
     const r = await fetch(MAIL_ACTION, { method: 'POST', body: new URLSearchParams({ email: form.email.value }), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw 0; form.querySelector('.f').hidden = true; m.textContent = 'Done. You will hear from us when the demo is ready.';
-  } catch (x) { m.textContent = 'That did not go through. Please try again.'; }
+    if (!r.ok) throw 0; form.querySelector('.f').hidden = true; m.textContent = T.mOk;
+  } catch (x) { m.textContent = T.mBad; }
 };
 </script>
 </body>
