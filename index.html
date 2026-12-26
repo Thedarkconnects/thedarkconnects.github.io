@@ -76,6 +76,8 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .dik h3{margin:12px 0 14px}
 .dik .video{aspect-ratio:9/16}
 .dik .video+p{margin-top:14px}
+.dikler{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px}
+.dikler .dik{flex:1 1 260px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
@@ -197,9 +199,14 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  <div class="vids">
   <div><div class="video"><video src="video/kumanda_yayin.mp4" poster="img/kumanda_video2.jpg" controls playsinline preload="none" aria-label="Turning on the television with the remote"></video></div>
   <p lang="tr">Koltuktan kumandayı alıp televizyonu açıyor, kanal değiştiriyorsun.</p><p lang="en">You pick up the remote, turn on the television and change the channel.</p></div>
+ <div class="dikler">
   <div class="dik"><h3><span lang="tr">Kapıda biri olduğunu senden önce anlar</span><span lang="en">He knows someone is here before you do</span></h3>
   <div class="video"><video src="video/stark_dikey.mp4" poster="img/stark_video.jpg" controls playsinline preload="none" aria-label="The cat notices someone before you do"></video></div>
   <p lang="tr">Kediye dikkat et. Görüntü oyunun içinden, sesi açık izle.</p><p lang="en">Watch the cat. Captured in the game, best with sound on.</p></div>
+  <div class="dik"><h3><span lang="tr">Evden oyuna</span><span lang="en">From home to the game</span></h3>
+  <div class="video"><video src="video/once_sonra.mp4" poster="img/once_sonra_video.jpg" controls playsinline preload="none" aria-label="Movements filmed at home next to the same movements in the game"></video></div>
+  <p lang="tr">Evde çektiğimiz hareketler ve oyundaki hâlleri yan yana.</p><p lang="en">Movements we filmed at home, next to how they look in the game.</p></div>
+ </div>
  </div>
 </div></section>
 
