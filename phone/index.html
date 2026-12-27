@@ -176,7 +176,7 @@ const EN = {
       ['d', 'Friday'], ['', 'I told them. They said that is fine, they will wait for whoever has your phone.']]],
     n: ['No recipient', '!', [['d', 'Draft, never sent'], ['un', 'I am getting rid of this phone tonight. Whoever ends up with it, please do not turn it']]]
   },
-  cw: 'Crypto Wallet', ta: 'TOTAL ASSETS', bal: 'BALANCE', share: 'Share', lockd: 'Wallet Locked: 12-Word Recovery Phrase Required', rt: 'RECENT TRANSACTIONS',
+  cw: 'Crypto Wallet', ta: 'TOTAL ASSETS', gbp: "1,871,000", share: 'Share', lockd: 'Wallet Locked: 12-Word Recovery Phrase Required', rt: 'RECENT TRANSACTIONS',
   tx: [['Outgoing Transfer - Drone-114 / Encrypted Net', 'Today - 17:43'], ['Incoming Transfer (Encrypted Net)', '2 Days Ago - 23:19'], ['VIP Stream Share (Node-09)', '4 Days Ago - 03:12'], ['Outgoing Transfer - Cold Wallet #41', '5 Days Ago - 19:48']],
   noteD: 'Friday, 22:20', note: 'If you are not me and you are reading this:\n\nDo not call them back.\nDo not answer the door.\nDo not let them know you have looked.',
   ban: 'Messages, now', have: 'You have my phone.',
@@ -211,7 +211,7 @@ const TR = {
       ['d', 'Cuma'], ['', 'Söyledim. "Sorun değil, telefonu kim aldıysa onu bekleriz" dediler.']]],
     n: ['Alıcı yok', '!', [['d', 'Taslak, gönderilmedi'], ['un', 'Bu gece bu telefondan kurtuluyorum. Kimin eline geçerse lütfen sakın aç']]]
   },
-  cw: 'Kripto Cüzdan', ta: 'TOPLAM VARLIK', bal: 'BAKİYE', share: 'Pay', lockd: 'Cüzdan Kilitli: 12 Kelimelik Kurtarma İfadesi Gerekli', rt: 'SON İŞLEMLER',
+  cw: 'Kripto Cüzdan', ta: 'TOPLAM VARLIK', gbp: "1.871.000", share: 'Pay', lockd: 'Cüzdan Kilitli: 12 Kelimelik Kurtarma İfadesi Gerekli', rt: 'SON İŞLEMLER',
   tx: [['Giden Transfer - Drone-114 / Şifreli Ağ', 'Bugün - 17:43'], ['Gelen Transfer (Şifreli Ağ)', '2 Gün Önce - 23:19'], ['VIP Yayın Payı (Node-09)', '4 Gün Önce - 03:12'], ['Giden Transfer - Soğuk Cüzdan #41', '5 Gün Önce - 19:48']],
   noteD: 'Cuma, 22:20', note: 'Ben değilsen ve bunu okuyorsan:\n\nOnları geri arama.\nKapıyı açma.\nBaktığını bilmelerine izin verme.',
   ban: 'Mesajlar, şimdi', have: 'Telefonum sende.',
@@ -306,8 +306,8 @@ function picture(i) {
 }
 function wallet() {
   seen.add('wal');
-  const amount = [['-4b', 'q'], ['+5b', 'p'], ['+38.40 BTC', 'p'], ['-14.20 BTC', 'q']];
-  show('wal', 'wall', head(T.cw) + `<div class="bd"><div class="gold"><u>${T.ta}</u><strong>${T.bal}: 542.85 BTC</strong><small>${T.share} 314 / 767</small><div>${T.lockd}</div></div><p class="sec">${T.rt}</p>${T.tx.map((x, i) => `<div class="tx"><span>${x[0]}<small>${x[1]}</small></span><b class="${amount[i][1]}">${amount[i][0]}</b></div>`).join('')}</div>`, wallet);
+  const amount = [['-4b', 'q'], ['+5b', 'p'], ['+2.65 BTC', 'p'], ['-0.98 BTC', 'q']];
+  show('wal', 'wall', head(T.cw) + `<div class="bd"><div class="gold"><u>${T.ta}</u><strong>37.42 BTC</strong><small>≈ £${T.gbp}</small><br><small>${T.share} 314 / 767</small><div>${T.lockd}</div></div><p class="sec">${T.rt}</p>${T.tx.map((x, i) => `<div class="tx"><span>${x[0]}<small>${x[1]}</small></span><b class="${amount[i][1]}">${amount[i][0]}</b></div>`).join('')}</div>`, wallet);
 }
 function notes() {
   seen.add('not');
