@@ -429,7 +429,7 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  const play=()=>{if(!calm)v.play().catch(()=>{})};
  v.muted=true;play();
  let f;
- const close=()=>{if(!f)return;i.hidden=true;f.remove();f=null;h.style.overflow='';play();btn.focus({preventScroll:true})};
+ const close=()=>{if(!f)return;i.hidden=true;f.remove();f=null;h.style.overflow='';play()};
  btn.addEventListener('click',()=>{
   f=document.createElement('iframe');
   f.src='https://www.youtube-nocookie.com/embed/5S4FSMTacwM?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
