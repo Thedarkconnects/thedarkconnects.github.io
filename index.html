@@ -133,7 +133,9 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
 @keyframes cal{0%{box-shadow:0 0 0 0 rgba(208,32,31,.65)}70%,100%{box-shadow:0 0 0 26px rgba(208,32,31,0)}}
 @media(prefers-reduced-motion:reduce){.ara i{animation:none}}
 .alt-blok{display:flex;flex-direction:column;align-items:center;gap:min(1.8vh,16px);width:100%}
+.ikili{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.ikili b{font-weight:600}.yerler a{color:inherit}
 .alt-blok .btn{min-height:48px;padding:0 30px;background:rgba(7,7,7,.55);letter-spacing:.04em}
+.alt-blok .btn.r{background:var(--red)}
 .alt-blok .btn:hover{border-color:var(--red)}
 .yerler{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;margin:0;padding:0;list-style:none;font-family:Oswald,sans-serif;font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:#cfc8c0}
 .in-kay{font-size:15px;color:var(--mut);text-decoration:none;padding:4px 10px}
@@ -169,8 +171,11 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  </div>
  <button type="button" class="ara" id="izle"><i></i><span lang="tr">Fragmanı izle</span><span lang="en">Watch the trailer</span></button>
  <div class="alt-blok">
-  <a class="btn" href="#basla"><span lang="tr">Demoyu ilk sen oyna</span><span lang="en">Be the first to play the demo</span></a>
-  <ul class="yerler" lang="en"><li>Windows</li><li>Steam</li><li>itch.io</li></ul>
+  <div class="ikili">
+   <a class="btn r" href="https://thedarkconnects.itch.io/lost-phone" rel="noopener" target="_blank"><span lang="tr">Ön sipariş ver<b class="indirim"> · %30 indirim</b></span><span lang="en">Pre-order<b class="indirim"> · 30% off</b></span></a>
+   <a class="btn" href="#basla"><span lang="tr">Demoyu ilk sen oyna</span><span lang="en">Be the first to play the demo</span></a>
+  </div>
+  <ul class="yerler" lang="en"><li>Windows</li><li>Steam</li><li><a href="https://thedarkconnects.itch.io/lost-phone" rel="noopener" target="_blank">itch.io</a></li></ul>
   <a class="in-kay" href="#basla"><span lang="tr">Aşağı in ↓</span><span lang="en">Scroll down ↓</span></a>
  </div>
  <span class="yas">18+</span>
@@ -200,7 +205,7 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  <p lang="tr">The Dark Connects: Lost Phone 2027'de çıkıyor. Yeni videolar ve geliştirme haberleri bu hesaplarda, yeni görseller ve notlar önce Patreon'da.</p>
  <p lang="en">The Dark Connects: Lost Phone arrives in 2027. New videos and development news are on these channels, and new images and notes reach Patreon first.</p>
  <div class="btns">
-  <!-- itch.io sayfası yayına açılınca bu satırı aç: <a class="btn r" href="https://thedarkconnects.itch.io/lost-phone" rel="noopener" target="_blank"><span lang="tr">itch.io'da ön sipariş</span><span lang="en">Pre-order on itch.io</span></a> -->
+  <a class="btn r" href="https://thedarkconnects.itch.io/lost-phone" rel="noopener" target="_blank"><span lang="tr">itch.io'da ön sipariş ver</span><span lang="en">Pre-order on itch.io</span></a>
   <!-- Steam sayfası açılınca adresi yazıp aç: <a class="btn" href="STEAM_ADRESI" rel="noopener" target="_blank"><span lang="tr">Steam'de istek listene ekle</span><span lang="en">Wishlist on Steam</span></a> -->
   <a class="btn" href="https://www.youtube.com/@thedarkconnects" rel="me noopener" target="_blank">YouTube</a>
   <a class="btn" href="https://www.instagram.com/thedarkconnects" rel="me noopener" target="_blank">Instagram</a>
@@ -401,7 +406,7 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 <footer><div class="in">
  <span>© 2026 The Dark Connects</span>
- <span class="takip"><span lang="tr">Takip et</span><span lang="en">Follow</span> <a href="https://www.patreon.com/thedarkconnects" rel="me noopener" target="_blank">Patreon</a> <a href="https://www.youtube.com/@thedarkconnects" rel="me noopener" target="_blank">YouTube</a> <a href="https://www.instagram.com/thedarkconnects" rel="me noopener" target="_blank">Instagram</a> <a href="https://www.tiktok.com/@thedarkconnects" rel="me noopener" target="_blank">TikTok</a> <a href="https://x.com/thedarkconnects" rel="me noopener" target="_blank">X</a></span>
+ <span class="takip"><span lang="tr">Takip et</span><span lang="en">Follow</span> <a href="https://www.patreon.com/thedarkconnects" rel="me noopener" target="_blank">Patreon</a> <a href="https://www.youtube.com/@thedarkconnects" rel="me noopener" target="_blank">YouTube</a> <a href="https://www.instagram.com/thedarkconnects" rel="me noopener" target="_blank">Instagram</a> <a href="https://www.tiktok.com/@thedarkconnects" rel="me noopener" target="_blank">TikTok</a> <a href="https://x.com/thedarkconnects" rel="me noopener" target="_blank">X</a> <a href="https://thedarkconnects.itch.io/lost-phone" rel="noopener" target="_blank">itch.io</a></span>
  <span><span lang="tr">Windows için geliştiriliyor</span><span lang="en">In development for Windows</span></span>
 </div></footer>
 
@@ -422,6 +427,8 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
  s.tabIndex=0;;
 }
+// itch.io indirimi 12 Ocak 2027 20:59 UTC'de biter; sonra indirim yazısı görünmez.
+if(Date.now()>Date.UTC(2027,0,12,20,59))document.querySelectorAll('.indirim').forEach(e=>e.remove());
 // Kapak: sessiz dönen görüntü; düğme fragmanı tam ekran ve sesli açar.
 {
  const i=document.getElementById('intro'),h=document.documentElement,v=document.querySelector('.kapak video'),btn=document.getElementById('izle');
