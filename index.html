@@ -116,9 +116,24 @@ html[lang=en] #lang b[data-l=en],html[lang=tr] #lang b[data-l=tr]{color:var(--re
 .takip a{color:var(--ink);margin-left:14px;display:inline-block;padding-block:4px}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
 footer .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column}
+#intro[hidden]{display:none}
+#intro .sahne{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+#intro iframe{border:0;width:min(100cqw,177.78cqh);aspect-ratio:16/9}
+#intro .dugme{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+#intro .btn{cursor:pointer;font:inherit;font-weight:600;background:transparent;color:var(--ink)}
+#intro .btn.r{background:var(--red);color:#fff}
+#intro .btn[hidden]{display:none}
 </style>
 </head>
 <body>
+<div id="intro" hidden role="dialog" aria-modal="true" aria-label="Trailer">
+ <div class="sahne"></div>
+ <div class="dugme">
+  <button type="button" class="btn" id="intro-ses"><span lang="tr">Sesi aç</span><span lang="en">Sound on</span></button>
+  <button type="button" class="btn r" id="intro-gec"><span lang="tr">Siteye geç</span><span lang="en">Enter the site</span></button>
+ </div>
+</div>
 
 <nav><div class="in">
  <a class="brand" href="#">The Dark <b>Connects</b></a>
@@ -382,6 +397,27 @@ footer .in{display:flex;align-items:center;justify-content:space-between;gap:12p
  document.getElementById('next').addEventListener('click',()=>step(1));
  s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
  s.tabIndex=0;;
+}
+// Açılışta tam ekran fragman. Tarayıcılar sesli otomatik oynatmaya izin vermediği için sessiz başlar.
+{
+ const i=document.getElementById('intro'),h=document.documentElement;
+ let seen=false;try{seen=sessionStorage.getItem('tdc-intro')}catch(e){}
+ if(!seen&&!location.hash){
+  const f=document.createElement('iframe'),yt='https://www.youtube-nocookie.com';
+  f.src=yt+'/embed/5S4FSMTacwM?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+  f.title='The Dark Connects: Lost Phone trailer';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;
+  const send=m=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify(m),yt),cmd=func=>send({event:'command',func,args:[]});
+  const close=()=>{i.hidden=true;f.remove();h.style.overflow='';try{sessionStorage.setItem('tdc-intro','1')}catch(e){}
+   removeEventListener('message',msg);removeEventListener('keydown',key)};
+  const msg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+   if(d.info===0||(d.info&&d.info.playerState===0))close()};
+  const key=e=>{if(e.key==='Escape')close()};
+  f.addEventListener('load',()=>send({event:'listening'}));
+  addEventListener('message',msg);addEventListener('keydown',key);
+  i.querySelector('.sahne').append(f);i.hidden=false;h.style.overflow='hidden';
+  document.getElementById('intro-gec').addEventListener('click',close);
+  document.getElementById('intro-ses').addEventListener('click',e=>{cmd('unMute');cmd('playVideo');e.currentTarget.hidden=true});
+ }
 }
 </script>
 </body>
